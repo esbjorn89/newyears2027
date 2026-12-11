@@ -28,7 +28,19 @@ export const heroImages = [
 // Serveres i rækkefølge. Hver ret kan have en "note".
 export const menuInfo = {
   title: "Luksus nytårsbuffet",
-  image: "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1200_kj-nyta-r-2026-114.jpg",
+  // Madbilleder i mosaikken over menukortet. Det første bliver det store.
+  images: [
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1280_kj-nyta-r-2026-114.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-093-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-111-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-105-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-110-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-109-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-106-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-107-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-104-kopier.jpg",
+    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_brownie-nytaar-kj-mad-ud-af-huset.jpg",
+  ],
   imageAlt: "Nytårsbuffet",
 };
 

@@ -26,9 +26,14 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
 
 // ── Menu
 $("#menu-sub").textContent = menuInfo.title;
-if (menuInfo.image) {
-  $("#menu-photo").innerHTML = `<img src="${esc(menuInfo.image)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">`;
-}
+// Mosaik: fast rytme af store, høje og brede felter, der går op i et gitter.
+const TILES = ["big", "tall", "", "", "tall", "wide", "", "", "", ""];
+$("#menu-photo").innerHTML = (menuInfo.images || [])
+  .map((src, i) => `<li class="mosaic__tile${TILES[i % TILES.length] ? " mosaic__tile--" + TILES[i % TILES.length] : ""}">
+    <button type="button" data-src="${esc(src)}" aria-label="Vis større billede ${i + 1}">
+      <img src="${esc(src)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">
+    </button></li>`)
+  .join("");
 $("#courses").innerHTML = menu
   .map(
     (c, i) => `
@@ -69,6 +74,14 @@ $("#photos").addEventListener("click", (e) => {
   $("img", box).src = p.src;
   $("img", box).alt = p.alt;
   $(".lightbox__caption", box).textContent = p.alt;
+  box.showModal();
+});
+$("#menu-photo").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-src]");
+  if (!btn) return;
+  $("img", box).src = btn.dataset.src;
+  $("img", box).alt = menuInfo.imageAlt;
+  $(".lightbox__caption", box).textContent = "";
   box.showModal();
 });
 box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
