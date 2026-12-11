@@ -25,10 +25,9 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
 });
 
 // ── Menu
-$("#menu-sub").innerHTML = `${esc(menuInfo.title)} fra <a href="${esc(menuInfo.url)}">${esc(menuInfo.by)}</a>`;
+$("#menu-sub").textContent = menuInfo.title;
 if (menuInfo.image) {
-  $("#menu-photo").innerHTML = `<img src="${esc(menuInfo.image)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">
-    <figcaption>Foto: ${esc(menuInfo.by)}</figcaption>`;
+  $("#menu-photo").innerHTML = `<img src="${esc(menuInfo.image)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">`;
 }
 $("#courses").innerHTML = menu
   .map(

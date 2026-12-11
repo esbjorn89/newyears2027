@@ -24,14 +24,12 @@ export const heroImages = [
   "https://images.unsplash.com/photo-1546271876-af6caec5fae5?auto=format&fit=crop&w=2000&q=70",
 ];
 
-// Aftenens menu: Luksus nytårsbuffet fra Kokken & Jomfruen.
+// Aftenens menu.
 // Serveres i rækkefølge. Hver ret kan have en "note".
 export const menuInfo = {
   title: "Luksus nytårsbuffet",
-  by: "Kokken & Jomfruen",
-  url: "https://www.kokken-jomfruen.dk/menuer/luksus-nytaarsbuffet/",
   image: "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1200_kj-nyta-r-2026-114.jpg",
-  imageAlt: "Kokken & Jomfruens luksus nytårsbuffet",
+  imageAlt: "Nytårsbuffet",
 };
 
 export const menu = [
