@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nytår 2027</title>
+  <meta name="description" content="Nytårsaften 2026. Menu, billeder og gæster.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Spring til indhold</a>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Sektioner">
+      <a href="#menu">Menu</a>
+      <a href="#billeder">Billeder</a>
+      <a href="#gaester">Gæsterne</a>
+    </nav>
+
+    <div class="hero__inner">
+      <p class="hero__lead" data-bind="host-line">Nytårsaften hos [Værtens navn]</p>
+      <h1 class="year" aria-label="2027">
+        <span class="year__outline" aria-hidden="true">2027</span>
+        <span class="year__fill" aria-hidden="true">2027</span>
+      </h1>
+      <p class="countdown" id="countdown"></p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Ankomst</dt><dd data-bind="arrival"></dd></div>
+      <div><dt>Sted</dt><dd data-bind="place"></dd></div>
+      <div><dt>Påklædning</dt><dd data-bind="dresscode"></dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="Velkommen">
+      <p data-bind="intro"></p>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu__card">
+        <h2 id="menu-title" class="section-title">Aftenens menu</h2>
+        <ol class="courses" id="courses"></ol>
+      </div>
+    </section>
+
+    <section class="gallery" id="billeder" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title" class="section-title">Billeder</h2>
+        <p class="section-sub">Fra aftenen. Snart kan I også selv lægge jeres billeder op her.</p>
+      </div>
+      <ul class="photos" id="photos"></ul>
+    </section>
+
+    <section class="guests" id="gaester" aria-labelledby="guests-title">
+      <div class="section-head">
+        <h2 id="guests-title" class="section-title">Gæsterne</h2>
+        <p class="section-sub">Hvem sidder ved bordet, og hvad skal du spørge dem om.</p>
+      </div>
+      <ul class="people" id="people"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__line">Vi ses den 31. december.</p>
+    <p class="footer__small" data-bind="host-sign"></p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <form method="dialog"><button class="lightbox__close" aria-label="Luk billede">Luk</button></form>
+    <img alt="">
+    <p class="lightbox__caption"></p>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
