@@ -15,6 +15,7 @@
   <a class="skip" href="#menu">Spring til indhold</a>
 
   <header class="hero">
+    <div class="hero__media" id="hero-media" aria-hidden="true"></div>
     <nav class="nav" aria-label="Sektioner">
       <a href="#menu">Menu</a>
       <a href="#billeder">Billeder</a>
@@ -27,7 +28,16 @@
         <span class="year__outline" aria-hidden="true">2027</span>
         <span class="year__fill" aria-hidden="true">2027</span>
       </h1>
-      <p class="countdown" id="countdown"></p>
+      <div class="countdown" id="countdown">
+        <p class="countdown__title" id="countdown-title">Dørene åbner om</p>
+        <ol class="countdown__units" aria-labelledby="countdown-title">
+          <li><span class="countdown__num" data-unit="d">00</span><span class="countdown__label" data-label="d">dage</span></li>
+          <li><span class="countdown__num" data-unit="h">00</span><span class="countdown__label" data-label="h">timer</span></li>
+          <li><span class="countdown__num" data-unit="m">00</span><span class="countdown__label" data-label="m">minutter</span></li>
+          <li><span class="countdown__num" data-unit="s">00</span><span class="countdown__label" data-label="s">sekunder</span></li>
+        </ol>
+        <p class="countdown__done" hidden></p>
+      </div>
     </div>
 
     <dl class="facts">
@@ -69,6 +79,7 @@
   <footer class="footer">
     <p class="footer__line">Vi ses den 31. december.</p>
     <p class="footer__small" data-bind="host-sign"></p>
+    <p class="footer__credit">Fotos fra <a href="https://unsplash.com">Unsplash</a></p>
   </footer>
 
   <dialog class="lightbox" id="lightbox">

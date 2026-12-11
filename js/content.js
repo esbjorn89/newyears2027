@@ -16,6 +16,14 @@ export const event = {
     "[En kort velkomst til gæsterne. To-tre linjer om aftenen, stemningen og hvorfor vi samles. Udskift denne tekst i js/content.js.]",
 };
 
+// Stemningsbilleder i toppen. De skifter langsomt og farves guld/sort automatisk.
+// Byt gerne til egne billeder, fx "assets/img/hero-1.jpg".
+export const heroImages = [
+  "https://images.unsplash.com/photo-1608416026650-66b4e0c0c301?auto=format&fit=crop&w=2000&q=70",
+  "https://images.unsplash.com/photo-1521478413868-1bbd982fa4a5?auto=format&fit=crop&w=2000&q=70",
+  "https://images.unsplash.com/photo-1546271876-af6caec5fae5?auto=format&fit=crop&w=2000&q=70",
+];
+
 // Serveres i rækkefølge. "pairing" kan udelades.
 export const menu = [
   {

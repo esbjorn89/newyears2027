@@ -1,4 +1,4 @@
-import { event, menu, photos, guests } from "./content.js";
+import { event, menu, photos, guests, heroImages } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -87,24 +87,54 @@ $("#people").innerHTML = guests
   )
   .join("");
 
+// ── Stemningsbilleder i toppen
+const media = $("#hero-media");
+media.innerHTML = heroImages
+  .map((src, i) => `<img src="${esc(src)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="${i ? "" : "is-on"}">`)
+  .join("");
+const slides = [...media.querySelectorAll("img")];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (slides.length > 1 && !still) {
+  let cur = 0;
+  setInterval(() => {
+    slides[cur].classList.remove("is-on");
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add("is-on");
+  }, 7000);
+}
+
 // ── Nedtælling
 const target = new Date(event.start).getTime();
 const cd = $("#countdown");
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const nums = Object.fromEntries([...cd.querySelectorAll("[data-unit]")].map((el) => [el.dataset.unit, el]));
+const labels = Object.fromEntries([...cd.querySelectorAll("[data-label]")].map((el) => [el.dataset.label, el]));
+const names = { d: ["dag", "dage"], h: ["time", "timer"], m: ["minut", "minutter"], s: ["sekund", "sekunder"] };
+const pad = (n) => String(n).padStart(2, "0");
 function tick() {
   const ms = target - Date.now();
   if (ms <= 0) {
     const since = -ms;
-    cd.textContent = since < 7 * 3600e3 ? "Festen er i gang." : since < 14 * 3600e3 ? "Godt nytår." : "Tak for en fantastisk aften.";
+    $(".countdown__title", cd).hidden = true;
+    $(".countdown__units", cd).hidden = true;
+    const done = $(".countdown__done", cd);
+    done.hidden = false;
+    done.textContent = since < 7 * 3600e3 ? "Festen er i gang" : since < 14 * 3600e3 ? "Godt nytår" : "Tak for en fantastisk aften";
     return;
   }
-  const d = Math.floor(ms / 864e5);
-  const h = Math.floor((ms % 864e5) / 36e5);
-  const m = Math.floor((ms % 36e5) / 6e4);
-  const parts = d > 0
-    ? [plural(d, "dag", "dage"), plural(h, "time", "timer"), plural(m, "minut", "minutter")]
-    : [plural(h, "time", "timer"), plural(m, "minut", "minutter"), plural(Math.floor((ms % 6e4) / 1e3), "sekund", "sekunder")];
-  cd.textContent = `Om ${parts.slice(0, -1).join(", ")} og ${parts.at(-1)}`;
+  const v = {
+    d: Math.floor(ms / 864e5),
+    h: Math.floor((ms % 864e5) / 36e5),
+    m: Math.floor((ms % 36e5) / 6e4),
+    s: Math.floor((ms % 6e4) / 1e3),
+  };
+  for (const k in v) {
+    const txt = pad(v[k]);
+    if (nums[k].textContent !== txt) {
+      nums[k].textContent = txt;
+      if (!still) { nums[k].classList.remove("tick"); void nums[k].offsetWidth; nums[k].classList.add("tick"); }
+    }
+    labels[k].textContent = names[k][v[k] === 1 ? 0 : 1];
+  }
 }
 tick();
 setInterval(tick, 1000);
