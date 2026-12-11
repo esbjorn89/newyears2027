@@ -71,10 +71,17 @@ export const photos = [
 
 // "photo" tom = monogram med initialer.
 export const guests = [
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
-  { name: "[Fornavn Efternavn]", line: "[Én linje om personen]", text: "[To-tre sætninger: hvem er de, hvordan kender vi dem, og hvad skal man spørge dem om ved bordet.]", photo: "" },
+  { name: "Ina", line: "[Én linje om Ina]", text: "[To-tre sætninger: hvem er Ina, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Mark", line: "[Én linje om Mark]", text: "[To-tre sætninger: hvem er Mark, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Peter", line: "[Én linje om Peter]", text: "[To-tre sætninger: hvem er Peter, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Tenna", line: "[Én linje om Tenna]", text: "[To-tre sætninger: hvem er Tenna, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Katrine", line: "[Én linje om Katrine]", text: "[To-tre sætninger: hvem er Katrine, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Martin", line: "[Én linje om Martin]", text: "[To-tre sætninger: hvem er Martin, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Pernille", line: "[Én linje om Pernille]", text: "[To-tre sætninger: hvem er Pernille, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Maggie", line: "[Én linje om Maggie]", text: "[To-tre sætninger: hvem er Maggie, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Casper", line: "[Én linje om Casper]", text: "[To-tre sætninger: hvem er Casper, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Stephan", line: "[Én linje om Stephan]", text: "[To-tre sætninger: hvem er Stephan, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Kayser", line: "[Én linje om Kayser]", text: "[To-tre sætninger: hvem er Kayser, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Camilla", line: "[Én linje om Camilla]", text: "[To-tre sætninger: hvem er Camilla, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
+  { name: "Jeppe", line: "[Én linje om Jeppe]", text: "[To-tre sætninger: hvem er Jeppe, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
 ];
