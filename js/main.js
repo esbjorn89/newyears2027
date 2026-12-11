@@ -1,4 +1,4 @@
-import { event, menu, photos, guests, heroImages } from "./content.js";
+import { event, menu, menuInfo, photos, guests, heroImages } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -25,15 +25,22 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
 });
 
 // ── Menu
+$("#menu-sub").innerHTML = `${esc(menuInfo.title)} fra <a href="${esc(menuInfo.url)}">${esc(menuInfo.by)}</a>`;
+if (menuInfo.image) {
+  $("#menu-photo").innerHTML = `<img src="${esc(menuInfo.image)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">
+    <figcaption>Foto: ${esc(menuInfo.by)}</figcaption>`;
+}
 $("#courses").innerHTML = menu
   .map(
     (c, i) => `
     <li class="course">
       <span class="course__num" aria-hidden="true">${ROMAN[i] ?? i + 1}</span>
-      <p class="course__name">${esc(c.course)}</p>
-      <p class="course__dish"><span${ph(c.dish)}>${esc(c.dish)}</span></p>
-      ${c.note ? `<p class="course__note"><span${ph(c.note)}>${esc(c.note)}</span></p>` : ""}
-      ${c.pairing ? `<p class="course__pairing">Serveres med <span${ph(c.pairing)}>${esc(c.pairing)}</span></p>` : ""}
+      <h3 class="course__name">${esc(c.course)}</h3>
+      <ul class="course__dishes">
+        ${c.dishes
+          .map((d) => `<li><p class="course__dish">${esc(d.dish)}</p>${d.note ? `<p class="course__note">${esc(d.note)}</p>` : ""}</li>`)
+          .join("")}
+      </ul>
     </li>`
   )
   .join("");

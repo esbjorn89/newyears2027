@@ -24,42 +24,40 @@ export const heroImages = [
   "https://images.unsplash.com/photo-1546271876-af6caec5fae5?auto=format&fit=crop&w=2000&q=70",
 ];
 
-// Serveres i rækkefølge. "pairing" kan udelades.
+// Aftenens menu: Luksus nytårsbuffet fra Kokken & Jomfruen.
+// Serveres i rækkefølge. Hver ret kan have en "note".
+export const menuInfo = {
+  title: "Luksus nytårsbuffet",
+  by: "Kokken & Jomfruen",
+  url: "https://www.kokken-jomfruen.dk/menuer/luksus-nytaarsbuffet/",
+  image: "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1200_kj-nyta-r-2026-114.jpg",
+  imageAlt: "Kokken & Jomfruens luksus nytårsbuffet",
+};
+
 export const menu = [
   {
-    course: "Velkomst",
-    dish: "[Snack og bobler]",
-    note: "[Kort beskrivelse af retten]",
-    pairing: "[Champagne]",
-  },
-  {
     course: "Forret",
-    dish: "[Rettens navn]",
-    note: "[Ingredienser, tilberedning]",
-    pairing: "[Vin]",
+    dishes: [
+      { dish: "Cremet tunmousse", note: "Med dildmarineret kål, kapers og syltede rødløg" },
+    ],
   },
   {
-    course: "Mellemret",
-    dish: "[Rettens navn]",
-    note: "[Ingredienser, tilberedning]",
-    pairing: "[Vin]",
-  },
-  {
-    course: "Hovedret",
-    dish: "[Rettens navn]",
-    note: "[Ingredienser, tilberedning]",
-    pairing: "[Vin]",
+    course: "Nytårsbuffet",
+    dishes: [
+      { dish: "Rosastegt kalvemørbrad med urtesalt" },
+      { dish: "Honningmarineret kyllingebryst" },
+      { dish: "Rødvinssauce" },
+      { dish: "Flødekartoffelgratin" },
+      { dish: "Petit kartofler", note: "Bagt med rasp, grana og krydderurter" },
+      { dish: "Cremet broccolisalat", note: "Med rosiner, bacon og solsikkekerner" },
+      { dish: "Plukket salat med blåbær", note: "Syltede tranebær, saltede peanuts og citroncreme" },
+    ],
   },
   {
     course: "Dessert",
-    dish: "[Rettens navn]",
-    note: "[Ingredienser, tilberedning]",
-    pairing: "[Dessertvin]",
-  },
-  {
-    course: "Ved midnat",
-    dish: "Kransekage og champagne",
-    note: "[Evt. en tradition eller et ritual]",
+    dishes: [
+      { dish: "Chokoladebrownie med valnødder", note: "Med solbær og bourbonvaniljecreme" },
+    ],
   },
 ];
 
