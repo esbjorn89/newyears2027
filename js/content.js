@@ -7,9 +7,9 @@
 export const event = {
   title: "Nytår 2027",
   host: "[Værtens navn]",
-  // Tidspunkt for nedtællingen (dansk tid)
-  midnight: "2027-01-01T00:00:00+01:00",
-  arrival: "31. december kl. 18.00",
+  // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
+  start: "2026-12-31T17:00:00+01:00",
+  arrival: "31. december kl. 17.00",
   place: "[Adresse, by]",
   dresscode: "[Dresscode, fx sort og guld]",
   intro:

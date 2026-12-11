@@ -88,13 +88,14 @@ $("#people").innerHTML = guests
   .join("");
 
 // ── Nedtælling
-const target = new Date(event.midnight).getTime();
+const target = new Date(event.start).getTime();
 const cd = $("#countdown");
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function tick() {
   const ms = target - Date.now();
   if (ms <= 0) {
-    cd.textContent = ms > -6 * 3600e3 ? "Godt nytår." : "Tak for en fantastisk aften.";
+    const since = -ms;
+    cd.textContent = since < 7 * 3600e3 ? "Festen er i gang." : since < 14 * 3600e3 ? "Godt nytår." : "Tak for en fantastisk aften.";
     return;
   }
   const d = Math.floor(ms / 864e5);
