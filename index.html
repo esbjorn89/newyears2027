@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -53,11 +53,13 @@
     </section>
 
     <section class="menu" id="menu" aria-labelledby="menu-title">
-      <ul class="mosaic" id="menu-photo" aria-label="Billeder af buffeten"></ul>
+      <div class="menu__stage">
+      <div class="plates" id="menu-photo" aria-label="Billeder af buffeten"></div>
       <div class="menu__card">
         <h2 id="menu-title" class="section-title">Aftenens menu</h2>
         <p class="menu__sub" id="menu-sub"></p>
         <ol class="courses" id="courses"></ol>
+      </div>
       </div>
     </section>
 
@@ -80,7 +82,7 @@
 
   <footer class="footer">
     <p class="footer__line">Vi ses den 31. december.</p>
-    <p class="footer__small" data-bind="host-sign"></p>
+    <p class="footer__sign"><span class="script">Kærlig hilsen</span><span class="footer__names" data-bind="signoff"></span></p>
     <p class="footer__credit">Fotos fra <a href="https://unsplash.com">Unsplash</a></p>
   </footer>
 

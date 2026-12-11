@@ -11,7 +11,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"
 // ── Faste tekster
 const binds = {
   "host-line": `Nytårsaften hos ${event.host}`,
-  "host-sign": `Kærlig hilsen ${event.host}`,
+  signoff: event.signoff,
   arrival: event.arrival,
   place: event.place,
   dresscode: event.dresscode,
@@ -26,13 +26,12 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
 
 // ── Menu
 $("#menu-sub").textContent = menuInfo.title;
-// Mosaik: fast rytme af store, høje og brede felter, der går op i et gitter.
-const TILES = ["big", "tall", "", "", "tall", "wide", "", "", "", ""];
-$("#menu-photo").innerHTML = (menuInfo.images || [])
-  .map((src, i) => `<li class="mosaic__tile${TILES[i % TILES.length] ? " mosaic__tile--" + TILES[i % TILES.length] : ""}">
-    <button type="button" data-src="${esc(src)}" aria-label="Vis større billede ${i + 1}">
+// Madbilleder lagt rundt om menukortet (bue + to cirkler).
+const SHAPES = ["arch", "dot", "dot plate--low"];
+$("#menu-photo").innerHTML = (menuInfo.images || []).slice(0, 3)
+  .map((src, i) => `<button type="button" class="plate plate--${SHAPES[i]}" data-src="${esc(src)}" aria-label="Vis større billede af buffeten">
       <img src="${esc(src)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">
-    </button></li>`)
+    </button>`)
   .join("");
 $("#courses").innerHTML = menu
   .map(

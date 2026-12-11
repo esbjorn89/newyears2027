@@ -7,6 +7,8 @@
 export const event = {
   title: "Nytår 2027",
   host: "[Værtens navn]",
+  // Underskrift nederst på siden
+  signoff: "Katrine, Mark og Casper",
   // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
   start: "2026-12-31T17:00:00+01:00",
   arrival: "31. december kl. 17.00",
@@ -28,17 +30,11 @@ export const heroImages = [
 // Serveres i rækkefølge. Hver ret kan have en "note".
 export const menuInfo = {
   title: "Luksus nytårsbuffet",
-  // Madbilleder i mosaikken over menukortet. Det første bliver det store.
+  // Tre madbilleder, der ligger rundt om menukortet:
+  // 1) stor bue til venstre, 2) lille cirkel øverst til højre, 3) cirkel nederst til højre.
   images: [
     "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1280_kj-nyta-r-2026-114.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-093-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-111-kopier.jpg",
     "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-105-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-110-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-109-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-106-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-107-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-104-kopier.jpg",
     "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_brownie-nytaar-kj-mad-ud-af-huset.jpg",
   ],
   imageAlt: "Nytårsbuffet",
