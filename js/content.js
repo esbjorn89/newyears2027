@@ -36,6 +36,12 @@ export const menuInfo = {
 
 export const menu = [
   {
+    course: "Velkomst",
+    dishes: [
+      { dish: "Velkomstdrink à la Jeppe" },
+    ],
+  },
+  {
     course: "Forret",
     dishes: [
       { dish: "Cremet tunmousse", note: "Med dildmarineret kål, kapers og syltede rødløg" },
@@ -57,6 +63,12 @@ export const menu = [
     course: "Dessert",
     dishes: [
       { dish: "Chokoladebrownie med valnødder", note: "Med solbær og bourbonvaniljecreme" },
+    ],
+  },
+  {
+    course: "Ved midnat",
+    dishes: [
+      { dish: "Kransekage", note: "Kl. 24.00" },
     ],
   },
 ];
