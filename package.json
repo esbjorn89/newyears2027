@@ -1,0 +1,9 @@
+{
+  "name": "nytaar-2027",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "latest",
+    "@vercel/functions": "latest"
+  }
+}

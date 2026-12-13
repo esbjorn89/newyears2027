@@ -6,13 +6,16 @@
   <title>Nytår 2027</title>
   <meta name="description" content="Nytårsaften 2026. Menu, billeder og gæster.">
   <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-loading">
   <a class="skip" href="#menu">Spring til indhold</a>
+
+  <div class="onboard" id="onboard" hidden></div>
 
   <header class="hero">
     <div class="hero__media" id="hero-media" aria-hidden="true"></div>
@@ -21,6 +24,7 @@
       <a href="#menu">Menu</a>
       <a href="#billeder">Billeder</a>
       <a href="#gaester">Gæsterne</a>
+      <a href="#forbindelser">Tråde</a>
     </nav>
 
     <div class="hero__inner">
@@ -75,7 +79,14 @@
     <section class="gallery" id="billeder" aria-labelledby="gallery-title">
       <div class="section-head">
         <h2 id="gallery-title" class="section-title">Billeder</h2>
-        <p class="section-sub">Fra aftenen. Snart kan I også selv lægge jeres billeder op her.</p>
+        <div class="section-aside">
+          <p class="section-sub">Læg jeres billeder fra aftenen op her. Kun gæsterne kan se dem.</p>
+          <label class="btn">
+            <input type="file" id="upload" accept="image/*" multiple>
+            Læg billeder op
+          </label>
+          <p class="upload-status" id="upload-status" role="status"></p>
+        </div>
       </div>
       <ul class="photos" id="photos"></ul>
     </section>
@@ -87,11 +98,23 @@
       </div>
       <ul class="people" id="people"></ul>
     </section>
+
+    <section class="web" id="forbindelser" aria-labelledby="web-title">
+      <div class="section-head">
+        <h2 id="web-title" class="section-title">Sådan kender vi hinanden</h2>
+        <p class="section-sub">Trådene kommer fra jeres svar. Tryk på en gæst for at se deres tråde.</p>
+      </div>
+      <div class="web__stage">
+        <svg class="web__svg" id="web" viewBox="0 0 640 640" role="img" aria-label="Netværk over hvem der kender hvem"></svg>
+        <div class="web__info" id="web-info" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <p class="footer__line">Vi ses den 31. december.</p>
     <p class="footer__sign"><span class="script">Kærlig hilsen</span><span class="footer__names" data-bind="signoff"></span></p>
+    <p class="footer__edit"><button type="button" class="link" id="edit-answers">Ret mine svar</button></p>
     <p class="footer__credit">Fotos fra <a href="https://unsplash.com">Unsplash</a></p>
   </footer>
 

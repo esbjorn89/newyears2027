@@ -43,7 +43,7 @@ export const practical = {
   ],
   bring: "Al anden drikkevare, du gerne vil have, tager du selv med.",
   signup:
-    "Svar og betal senest tirsdag den 15. december. Du er først tilmeldt, når pengene er overført til Katrine. Flere vil gerne med, så er du ikke tilmeldt til tiden, går pladsen videre.",
+    "Svar og betal senest tirsdag den 15. december. Du er først tilmeldt, når pengene er overført til Katrine på 25 46 86 64. Flere vil gerne med, så er du ikke tilmeldt til tiden, går pladsen videre.",
   rules: [
     "Ingen sko indenfor",
     "Ingen confettirør eller anden confetti i lejligheden eller opgangen",
@@ -113,29 +113,26 @@ export const menu = [
   },
 ];
 
-// Billeder lægges i assets/img/. "src" tom = pladsholder.
-// "shape": "tall", "wide" eller udelad for standard.
-// Gæsteuploads tilføjes senere som flere objekter i samme format.
-export const photos = [
-  { src: "", alt: "[Billedtekst]", shape: "tall" },
-  { src: "", alt: "[Billedtekst]" },
-  { src: "", alt: "[Billedtekst]", shape: "wide" },
-  { src: "", alt: "[Billedtekst]" },
-  { src: "", alt: "[Billedtekst]", shape: "tall" },
-  { src: "", alt: "[Billedtekst]" },
-  { src: "", alt: "[Billedtekst]" },
-  { src: "", alt: "[Billedtekst]", shape: "wide" },
-];
+// Faste profilbilleder. En gæst kan selv uploade et nyt i formularen, og så vinder det.
+export const guestPhotos = {
+  mark: "assets/img/guests/mark.webp",
+  katrine: "assets/img/guests/katrine.webp",
+  martin: "assets/img/guests/martin.webp",
+  casper: "assets/img/guests/casper.webp",
+  jeppe: "assets/img/guests/jeppe.webp",
+};
 
-// "photo" tom = monogram med initialer.
-export const guests = [
-  { name: "Ina", line: "[Én linje om Ina]", text: "[To-tre sætninger: hvem er Ina, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Mark", line: "[Én linje om Mark]", text: "[To-tre sætninger: hvem er Mark, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/mark.webp" },
-  { name: "Peter", line: "[Én linje om Peter]", text: "[To-tre sætninger: hvem er Peter, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Tenna", line: "[Én linje om Tenna]", text: "[To-tre sætninger: hvem er Tenna, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Katrine", line: "[Én linje om Katrine]", text: "[To-tre sætninger: hvem er Katrine, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/katrine.webp" },
-  { name: "Martin", line: "[Én linje om Martin]", text: "[To-tre sætninger: hvem er Martin, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/martin.webp" },
-  { name: "Pernille", line: "[Én linje om Pernille]", text: "[To-tre sætninger: hvem er Pernille, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Casper", line: "[Én linje om Casper]", text: "[To-tre sætninger: hvem er Casper, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/casper.webp" },
-  { name: "Jeppe", line: "[Én linje om Jeppe]", text: "[To-tre sætninger: hvem er Jeppe, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/jeppe.webp" },
+// Formularen, gæsterne udfylder første gang de logger ind.
+// "short" er overskriften på gæstekortet. "options" giver knapper i stedet for et tekstfelt.
+export const questions = [
+  { key: "line", label: "Beskriv dig selv med tre ord", short: "Tre ord", required: true, max: 60, placeholder: "Fx: Højlydt, sulten, loyal" },
+  { key: "drink", label: "Din yndlingsdrink", short: "Yndlingsdrink", required: true, max: 60, placeholder: "Fx: Espresso martini" },
+  { key: "song", label: "Sangen, der får dig ud på dansegulvet", short: "Dansegulvssang", max: 80 },
+  { key: "talent", label: "Dit skjulte talent", short: "Skjult talent", max: 100 },
+  { key: "canape", label: "Hvis du var en kanapé, var du …", short: "Som kanapé", max: 80 },
+  { key: "resolution", label: "Dit nytårsforsæt, som du helt sikkert holder", short: "Nytårsforsæt", max: 120 },
+  { key: "best_nye", label: "Dit bedste eller værste nytår nogensinde, på én linje", short: "Bedste/værste nytår", max: 160 },
+  { key: "ask_me", label: "Det skal man spørge dig om ved bordet", short: "Spørg mig om", max: 120 },
+  { key: "bedtime", label: "Hvornår går du kold nytårsnat?", short: "Går kold", options: ["Før kl. 1", "Kl. 1–3", "Efter kl. 3", "Jeg slukker lyset"] },
+  { key: "brings", label: "Hvad bringer du til festen?", short: "Bringer", options: ["Dansemoves", "Dårlige jokes", "Gode samtaler", "Stemningen", "Bobler"] },
 ];

@@ -1,4 +1,4 @@
-import { event, menu, menuInfo, photos, guests, heroImages, schedule, practical } from "./content.js";
+import { event, menu, menuInfo, heroImages, schedule, practical, questions, guestPhotos } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -65,62 +65,304 @@ $("#courses").innerHTML = menu
   )
   .join("");
 
-// ── Billeder
-export function renderPhotos(list) {
-  $("#photos").innerHTML = list
-    .map((p, i) => {
-      const shape = p.shape ? ` photo--${p.shape}` : "";
-      if (!p.src) {
-        return `<li class="photo photo--empty${shape}"><span>${esc(p.alt || "Billede kommer")}</span></li>`;
-      }
-      return `<li class="photo${shape}">
-        <button type="button" data-i="${i}" aria-label="Vis større: ${esc(p.alt)}">
-          <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">
-        </button></li>`;
-    })
-    .join("");
+// ── API
+async function api(path, opts = {}) {
+  const r = await fetch(path, { credentials: "same-origin", ...opts });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.error || "Noget gik galt"), { status: r.status });
+  return data;
 }
-renderPhotos(photos);
 
+// Gør et billede mindre i browseren før upload (lange side maks. `max` px).
+async function shrink(file, max = 2000, quality = 0.85) {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => null);
+  if (!bmp) return file;
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k);
+  c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res) => c.toBlob((b) => res(b || file), "image/jpeg", quality));
+}
+const upload = async (path, file) => {
+  const blob = await shrink(file);
+  return api(path, { method: "POST", headers: { "content-type": blob.type || "image/jpeg" }, body: blob });
+};
+
+// ── Lightbox
 const box = $("#lightbox");
+function openBox(src, caption = "") {
+  $("img", box).src = src;
+  $("img", box).alt = caption;
+  $(".lightbox__caption", box).textContent = caption;
+  box.showModal();
+}
+box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+$("#menu-photo").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-src]");
+  if (btn) openBox(btn.dataset.src);
+});
+
+// ── Billeder fra aftenen
+let photoList = [];
+export function renderPhotos(list) {
+  photoList = list;
+  $("#photos").innerHTML = list.length
+    ? list
+        .map((p, i) => `<li class="photo">
+        <button type="button" data-i="${i}" aria-label="Vis større billede fra ${esc(p.by)}">
+          <img src="${esc(p.src)}" alt="Billede fra ${esc(p.by)}" loading="lazy" decoding="async">
+        </button></li>`)
+        .join("")
+    : `<li class="photos__empty">Ingen billeder endnu. Bliv den første til at lægge et op.</li>`;
+}
 $("#photos").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-i]");
   if (!btn) return;
-  const p = photos[+btn.dataset.i];
-  $("img", box).src = p.src;
-  $("img", box).alt = p.alt;
-  $(".lightbox__caption", box).textContent = p.alt;
-  box.showModal();
+  const p = photoList[+btn.dataset.i];
+  openBox(p.src, `Lagt op af ${p.by}`);
 });
-$("#menu-photo").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-src]");
-  if (!btn) return;
-  $("img", box).src = btn.dataset.src;
-  $("img", box).alt = menuInfo.imageAlt;
-  $(".lightbox__caption", box).textContent = "";
-  box.showModal();
+const loadPhotos = () => api("/api/photos").then(renderPhotos).catch(() => renderPhotos([]));
+
+$("#upload").addEventListener("change", async (e) => {
+  const files = [...e.target.files];
+  const status = $("#upload-status");
+  let done = 0, failed = 0;
+  for (const f of files) {
+    status.textContent = `Lægger billede ${done + failed + 1} af ${files.length} op …`;
+    try { await upload("/api/photos", f); done++; } catch { failed++; }
+  }
+  status.textContent = failed
+    ? `${done} billede(r) lagt op. ${failed} fejlede. Prøv dem igen.`
+    : `${done === 1 ? "Billedet er" : `${done} billeder er`} lagt op.`;
+  e.target.value = "";
+  loadPhotos();
 });
-box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 
 // ── Gæster
-const initials = (name) =>
-  isPlaceholder(name) ? "?" : name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
+const photoOf = (g) => g.avatar || guestPhotos[g.id] || "";
+const cardFacts = questions.filter((q) => q.key !== "line");
 
-$("#people").innerHTML = guests
-  .map(
-    (g) => `
-    <li class="person">
+function renderGuests(list) {
+  $("#people").innerHTML = list
+    .map((g) => {
+      const a = g.answers || {};
+      const facts = cardFacts.filter((q) => a[q.key]);
+      const src = photoOf(g);
+      return `
+    <li class="person${g.answers ? "" : " person--pending"}">
       <div class="person__portrait">
-        ${g.photo
-          ? `<img src="${esc(g.photo)}" alt="" loading="lazy">`
-          : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
+        ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
       </div>
-      <h3 class="person__name"><span${ph(g.name)}>${esc(g.name)}</span></h3>
-      <p class="person__line"><span${ph(g.line)}>${esc(g.line)}</span></p>
-      <p class="person__text"><span${ph(g.text)}>${esc(g.text)}</span></p>
-    </li>`
-  )
-  .join("");
+      <h3 class="person__name">${esc(g.name)}</h3>
+      ${g.answers
+        ? `<p class="person__line">${esc(a.line || "")}</p>
+           <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>`
+        : `<p class="person__line person__line--wait">Har ikke svaret endnu</p>`}
+    </li>`;
+    })
+    .join("");
+}
+
+// ── Stamtræ: tråde mellem gæsterne
+function renderWeb(list) {
+  const svg = $("#web");
+  const info = $("#web-info");
+  const N = list.length, C = 320, R = 240, r = 34;
+  const pos = Object.fromEntries(
+    list.map((g, i) => {
+      const t = -Math.PI / 2 + (i / N) * Math.PI * 2;
+      return [g.id, { x: C + R * Math.cos(t), y: C + R * Math.sin(t) }];
+    })
+  );
+  // Saml tråde (begge retninger tæller som én)
+  const edges = new Map();
+  for (const g of list) {
+    for (const k of g.answers?.knows || []) {
+      if (!pos[k.id]) continue;
+      const key = [g.id, k.id].sort().join("|");
+      const e = edges.get(key) || { a: key.split("|")[0], b: key.split("|")[1], how: new Set() };
+      if (k.how) e.how.add(k.how);
+      edges.set(key, e);
+    }
+  }
+  const byId = Object.fromEntries(list.map((g) => [g.id, g]));
+  const curve = (e) => {
+    const A = pos[e.a], B = pos[e.b];
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const qx = mx + (C - mx) * 0.55, qy = my + (C - my) * 0.55; // bøj ind mod midten
+    return `M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}`;
+  };
+  svg.innerHTML = `
+    <defs>${list.map((g) => `<clipPath id="clip-${g.id}"><circle cx="${pos[g.id].x}" cy="${pos[g.id].y}" r="${r}"/></clipPath>`).join("")}</defs>
+    <circle class="web__ring" cx="${C}" cy="${C}" r="${R}"/>
+    <g class="web__edges">${[...edges.values()].map((e) => `<path d="${curve(e)}" data-a="${e.a}" data-b="${e.b}"/>`).join("")}</g>
+    <g class="web__nodes">${list
+      .map((g) => {
+        const p = pos[g.id], src = photoOf(g);
+        return `<g class="web__node${g.answers ? "" : " is-pending"}" data-id="${g.id}" tabindex="0" role="button" aria-label="${esc(g.name)}">
+          <circle class="web__halo" cx="${p.x}" cy="${p.y}" r="${r + 6}"/>
+          ${src
+            ? `<image href="${esc(src)}" x="${p.x - r}" y="${p.y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${g.id})"/>`
+            : `<circle class="web__mono-bg" cx="${p.x}" cy="${p.y}" r="${r}"/><text class="web__mono" x="${p.x}" y="${p.y}" dy=".35em">${esc(initials(g.name))}</text>`}
+          <circle class="web__rim" cx="${p.x}" cy="${p.y}" r="${r}"/>
+          <text class="web__name" x="${p.x}" y="${p.y + r + 22}">${esc(g.name)}</text>
+        </g>`;
+      })
+      .join("")}</g>`;
+
+  const all = [...edges.values()];
+  const line = (e, from) => {
+    const other = byId[e.a === from ? e.b : e.a];
+    const how = [...e.how].join(" · ");
+    return `<li><span class="web__who">${esc(other.name)}</span>${how ? ` <span class="web__how">${esc(how)}</span>` : ""}</li>`;
+  };
+  function show(id) {
+    svg.classList.toggle("is-focused", !!id);
+    svg.querySelectorAll(".web__node").forEach((n) => n.classList.toggle("is-on", n.dataset.id === id));
+    svg.querySelectorAll(".web__edges path").forEach((p) => p.classList.toggle("is-on", p.dataset.a === id || p.dataset.b === id));
+    if (!id) {
+      info.innerHTML = all.length
+        ? `<p class="web__lead script">Alle tråde</p><ul class="web__list">${all
+            .map((e) => `<li><span class="web__who">${esc(byId[e.a].name)} og ${esc(byId[e.b].name)}</span>${e.how.size ? ` <span class="web__how">${esc([...e.how].join(" · "))}</span>` : ""}</li>`)
+            .join("")}</ul>`
+        : `<p class="web__lead script">Ingen tråde endnu</p><p class="web__empty">De dukker op, efterhånden som gæsterne svarer.</p>`;
+      return;
+    }
+    const mine = all.filter((e) => e.a === id || e.b === id);
+    info.innerHTML = `<p class="web__lead script">${esc(byId[id].name)} kender</p>${
+      mine.length ? `<ul class="web__list">${mine.map((e) => line(e, id)).join("")}</ul>` : `<p class="web__empty">Ingen tråde endnu.</p>`
+    }<button type="button" class="link web__reset">Vis alle tråde</button>`;
+  }
+  let current = null;
+  const pick = (id) => { current = current === id ? null : id; show(current); };
+  svg.onclick = (e) => { const n = e.target.closest(".web__node"); pick(n ? n.dataset.id : null); };
+  svg.onkeydown = (e) => { const n = e.target.closest(".web__node"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(n.dataset.id); } };
+  info.onclick = (e) => { if (e.target.closest(".web__reset")) { current = null; show(null); } };
+  show(null);
+}
+
+const loadGuests = () =>
+  api("/api/guests").then((list) => { renderGuests(list); renderWeb(list); }).catch(() => {});
+
+// ── Formular (vises indtil gæsten har svaret)
+function showForm(me, { editing = false } = {}) {
+  const a = me.answers || {};
+  const knows = Object.fromEntries((a.knows || []).map((k) => [k.id, k.how]));
+  const others = (me.guests || []).filter((g) => g.id !== me.id);
+  const field = (q) => {
+    const id = `q-${q.key}`;
+    if (q.options) {
+      return `<fieldset class="field field--choice"><legend>${esc(q.label)}</legend><div class="chips">${q.options
+        .map((o) => `<label class="chip"><input type="radio" name="${q.key}" value="${esc(o)}"${a[q.key] === o ? " checked" : ""}><span>${esc(o)}</span></label>`)
+        .join("")}</div></fieldset>`;
+    }
+    return `<div class="field"><label for="${id}">${esc(q.label)}${q.required ? "" : ' <span class="opt">valgfri</span>'}</label>
+      <input id="${id}" name="${q.key}" maxlength="${q.max || 300}" value="${esc(a[q.key] || "")}"${q.placeholder ? ` placeholder="${esc(q.placeholder)}"` : ""}${q.required ? " required" : ""} autocomplete="off"></div>`;
+  };
+  const el = $("#onboard");
+  el.innerHTML = `
+    <form class="onboard__card" id="onboard-form" novalidate>
+      <p class="onboard__hello script">Hej ${esc(me.name)}</p>
+      <h1 class="onboard__title">${editing ? "Ret dine svar" : "Før du kommer ind"}</h1>
+      <p class="onboard__intro">${editing ? "Ret det, du vil, og gem." : "Fortæl lidt om dig selv. Svarene bliver til dit gæstekort på siden, så de andre ved, hvad de skal spørge dig om. Det tager et par minutter."}</p>
+
+      <div class="field field--photo">
+        <span class="field__label">Dit profilbillede <span class="opt">valgfri</span></span>
+        <div class="photo-pick">
+          <div class="photo-pick__preview" id="avatar-preview">${photoOf(me) ? `<img src="${esc(photoOf(me))}" alt="">` : `<span>${esc(initials(me.name))}</span>`}</div>
+          <label class="btn btn--small"><input type="file" id="avatar-file" accept="image/*">${photoOf(me) ? "Skift billede" : "Vælg billede"}</label>
+        </div>
+      </div>
+
+      ${questions.map(field).join("")}
+
+      <fieldset class="field field--knows">
+        <legend>Hvem af gæsterne kender du, og hvorfra?</legend>
+        <p class="field__help">Sæt flueben ved dem, du kender, og skriv kort hvorfra. Det bliver til trådene på siden.</p>
+        <ul class="knows">${others
+          .map((g) => `<li class="knows__row">
+            <label class="knows__who"><input type="checkbox" name="k-${g.id}"${g.id in knows ? " checked" : ""}><span>${esc(g.name)}</span></label>
+            <input class="knows__how" name="h-${g.id}" maxlength="80" placeholder="Fx: gymnasiet, naboer, via Mark" value="${esc(knows[g.id] || "")}" aria-label="Hvorfra kender du ${esc(g.name)}">
+          </li>`)
+          .join("")}</ul>
+      </fieldset>
+
+      <p class="onboard__error" id="onboard-error" role="alert"></p>
+      <div class="onboard__actions">
+        ${editing ? `<button type="button" class="link" id="onboard-cancel">Annullér</button>` : ""}
+        <button class="btn btn--solid" type="submit">${editing ? "Gem" : "Gem og gå ind"}</button>
+      </div>
+    </form>`;
+  el.hidden = false;
+  document.body.classList.add("is-onboarding");
+  document.body.classList.remove("is-loading");
+  window.scrollTo(0, 0);
+
+  const form = $("#onboard-form");
+  // Skriver man et "hvorfra", krydses personen af automatisk
+  form.addEventListener("input", (e) => {
+    if (e.target.classList.contains("knows__how")) {
+      const box = form.elements["k-" + e.target.name.slice(2)];
+      if (box && e.target.value.trim()) box.checked = true;
+    }
+  });
+  let avatarFile = null;
+  $("#avatar-file").addEventListener("change", (e) => {
+    avatarFile = e.target.files[0] || null;
+    if (avatarFile) $("#avatar-preview").innerHTML = `<img src="${URL.createObjectURL(avatarFile)}" alt="">`;
+  });
+  $("#onboard-cancel")?.addEventListener("click", closeForm);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("#onboard-error");
+    const missing = questions.find((q) => q.required && !String(form.elements[q.key].value).trim());
+    if (missing) { err.textContent = `Udfyld lige: ${missing.label.toLowerCase()}.`; form.elements[missing.key].focus(); return; }
+    const body = {};
+    for (const q of questions) body[q.key] = q.options ? (form.querySelector(`input[name="${q.key}"]:checked`)?.value || "") : form.elements[q.key].value;
+    body.knows = others.filter((g) => form.elements["k-" + g.id].checked).map((g) => ({ id: g.id, how: form.elements["h-" + g.id].value }));
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Gemmer …"; err.textContent = "";
+    try {
+      if (avatarFile) await upload("/api/avatar", avatarFile);
+      await api("/api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      closeForm();
+      loadGuests();
+    } catch (x) {
+      err.textContent = x.message || "Det gik ikke. Prøv igen.";
+      btn.disabled = false; btn.textContent = editing ? "Gem" : "Gem og gå ind";
+    }
+  });
+}
+function closeForm() {
+  $("#onboard").hidden = true;
+  $("#onboard").innerHTML = "";
+  document.body.classList.remove("is-onboarding", "is-loading");
+}
+
+async function boot() {
+  try {
+    const [me, list] = await Promise.all([api("/api/me"), api("/api/guests")]);
+    me.guests = list;
+    renderGuests(list);
+    renderWeb(list);
+    loadPhotos();
+    $("#edit-answers").onclick = async () => {
+      const fresh = await api("/api/me");
+      fresh.guests = list;
+      showForm(fresh, { editing: true });
+    };
+    if (!me.completed) showForm(me);
+    else document.body.classList.remove("is-loading");
+  } catch (x) {
+    // Sessionen er udløbet: genindlæs én gang, så låsen tager over
+    if (x.status === 401 && !sessionStorage.getItem("ny_reload")) { sessionStorage.setItem("ny_reload", "1"); location.reload(); return; }
+    document.body.classList.remove("is-loading");
+  }
+}
+boot();
 
 // ── Stemningsbilleder i toppen
 const media = $("#hero-media");
