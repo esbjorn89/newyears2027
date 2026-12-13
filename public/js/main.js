@@ -1,4 +1,4 @@
-import { event, menu, menuInfo, heroImages, schedule, practical, questions, guestPhotos } from "./content.js";
+import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -390,6 +390,15 @@ media.innerHTML = heroImages
   .join("");
 const slides = [...media.querySelectorAll("img")];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (heroVideos?.length && !still) {
+  const v = document.createElement("video");
+  Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, preload: "auto" });
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+  v.innerHTML = heroVideos.map((src) => `<source src="${esc(src)}" type="video/mp4">`).join("");
+  v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+  media.appendChild(v);
+  v.play?.().catch(() => {});
+}
 if (slides.length > 1 && !still) {
   let cur = 0;
   setInterval(() => {

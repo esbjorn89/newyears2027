@@ -52,6 +52,13 @@ export const practical = {
   ],
 };
 
+// Video i toppen (fyrværkeri, gratis fra Mixkit). Afspilles uden lyd i loop.
+// Billederne nedenfor vises, mens videoen loader, og hvis den ikke kan afspilles.
+export const heroVideos = [
+  "https://assets.mixkit.co/videos/29418/29418-720.mp4",
+  "https://assets.mixkit.co/videos/45739/45739-720.mp4",
+];
+
 // Stemningsbilleder i toppen. De skifter langsomt og farves guld/sort automatisk.
 // Byt gerne til egne billeder, fx "assets/img/hero-1.jpg".
 export const heroImages = [
