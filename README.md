@@ -1,27 +1,20 @@
 # Nytår 2027
 
-Onepager til nytårsaften: velkomst, aftenens menu, billeder og gæsterne.
+Privat side til nytårsaften: program, menu, billeder, gæster og tråde mellem gæsterne.
 
-Ren statisk side uden build-trin (HTML, CSS og en lille ES-modul).
+## Opbygning
 
-## Ret indholdet
+- `public/` er den statiske side (HTML, CSS, JS, billeder). Intet build-trin.
+- `public/js/content.js` har alt indhold: tekster, program, menu, formularens spørgsmål og faste profilbilleder.
+- `lib/guests.js` er gæstelisten (id og navn).
+- `middleware.js` låser hele siden. Uden gyldigt link eller cookie vises `public/locked.html`.
+- `api/` er serverfunktioner: `me`, `profile` (svar), `guests`, `photos` (liste og upload), `avatar`, `file` (viser private billeder).
+- Svar og billeder ligger i en privat Vercel Blob-butik (`answers/`, `avatars/`, `photos/`).
 
-Alt indhold ligger i **`js/content.js`**: tekster, menu, billeder og deltagere.
-Tekster i `[firkantede parenteser]` er pladsholdere og vises i grå, så de er nemme at spotte.
+## Login
 
-Billeder lægges i `assets/img/` og refereres som `"assets/img/navn.jpg"`.
+Hver gæst har et personligt link: `https://nytaar-2027-one.vercel.app/?g=<token>`.
+Tokens ligger i Vercel-miljøvariablen `GUEST_TOKENS` som `token:id,token:id,...`.
+`SESSION_SECRET` signerer login-cookien. Ny gæst: tilføj i `lib/guests.js` og i `GUEST_TOKENS`.
 
-## Kør lokalt
-
-```sh
-npx serve .
-```
-
-## Hosting
-
-Importér repoet på Vercel (Framework: *Other*, ingen build-kommando). Hver PR får automatisk et preview-link.
-
-## Gæsteuploads (senere)
-
-Galleriet renderes fra en liste (`photos` i `content.js`) via `renderPhotos()` i `js/main.js`.
-Når upload kommer til, kan listen hentes fra et API (fx Vercel Blob + en serverless funktion) og sendes til samme funktion.
+Formularen vises, hver gang gæsten åbner siden, indtil den er udfyldt.
