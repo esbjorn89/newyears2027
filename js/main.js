@@ -1,4 +1,4 @@
-import { event, menu, menuInfo, photos, guests, heroImages } from "./content.js";
+import { event, menu, menuInfo, photos, guests, heroImages, schedule, practical } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -23,6 +23,23 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
   el.textContent = v;
   el.classList.toggle("is-placeholder", /\[.*\]/.test(v));
 });
+
+// ── Program og praktisk
+$("#schedule").innerHTML = schedule
+  .map((s) => `<li class="slot">
+      <span class="slot__time">${esc(s.time)}</span>
+      <div class="slot__body"><p class="slot__title">${esc(s.title)}</p>${s.note ? `<p class="slot__note">${esc(s.note)}</p>` : ""}</div>
+    </li>`)
+  .join("");
+$("#practical").innerHTML = `
+  <p class="price"><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>
+  <h3 class="info__head script">Prisen dækker</h3>
+  <ul class="info__list">${practical.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+  <p class="info__text">${esc(practical.bring)}</p>
+  <h3 class="info__head script">Tilmelding</h3>
+  <p class="info__text">${esc(practical.signup)}</p>
+  <h3 class="info__head script">Husregler</h3>
+  <ul class="info__list">${practical.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
 // ── Menu
 $("#menu-sub").textContent = menuInfo.title;

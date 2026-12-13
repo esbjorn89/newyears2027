@@ -17,6 +17,7 @@
   <header class="hero">
     <div class="hero__media" id="hero-media" aria-hidden="true"></div>
     <nav class="nav" aria-label="Sektioner">
+      <a href="#program">Program</a>
       <a href="#menu">Menu</a>
       <a href="#billeder">Billeder</a>
       <a href="#gaester">Gæsterne</a>
@@ -50,6 +51,14 @@
   <main>
     <section class="intro" aria-label="Velkommen">
       <p data-bind="intro"></p>
+    </section>
+
+    <section class="program" id="program" aria-labelledby="program-title">
+      <div class="program__plan">
+        <h2 id="program-title" class="section-title">Aftenen</h2>
+        <ol class="schedule" id="schedule"></ol>
+      </div>
+      <aside class="info" id="practical" aria-label="Godt at vide"></aside>
     </section>
 
     <section class="menu" id="menu" aria-labelledby="menu-title">

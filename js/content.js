@@ -6,16 +6,48 @@
 
 export const event = {
   title: "Nytår 2027",
-  host: "[Værtens navn]",
+  host: "Pernille",
   // Underskrift nederst på siden
-  signoff: "Katrine, Mark og Casper",
+  signoff: "Casper, Mark, Ina, Pernille og Katrine",
   // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
   start: "2026-12-31T17:00:00+01:00",
-  arrival: "31. december kl. 17.00",
-  place: "[Adresse, by]",
-  dresscode: "[Dresscode, fx sort og guld]",
+  arrival: "31. december kl. 17.00–17.30",
+  place: "Hos Pernille",
+  dresscode: "Galla",
   intro:
-    "[En kort velkomst til gæsterne. To-tre linjer om aftenen, stemningen og hvorfor vi samles. Udskift denne tekst i js/content.js.]",
+    "I år holder vi nytår hos Pernille. Find gallatøjet frem, lad skoene blive i entréen, og glæd dig til en aften med god mad, bobler og fest, til vi bliver trætte.",
+};
+
+// Aftenens program. "note" er valgfri.
+export const schedule = [
+  { time: "17.00", title: "Ankomst og velkomstdrinks", note: "Mellem 17.00 og 17.30. Jeppe står bag baren." },
+  { time: "18.00", title: "Nytårstale" },
+  { time: "18.30", title: "Vi spiser" },
+  { time: "22.00", title: "Games og sjov" },
+  { time: "23.25", title: "90 års fødselsdagen" },
+  { time: "00.00", title: "Vi skåler nytåret ind", note: "Champagne eller Asti og kransekage" },
+  { time: "Senere", title: "Vi fester og hygger, til vi bliver trætte" },
+];
+
+// Praktisk info
+export const practical = {
+  price: "500 kr.",
+  priceUnit: "pr. person",
+  includes: [
+    "Velkomstdrink",
+    "Buffet med forret, hovedret og dessert",
+    "Vin til maden",
+    "Snacks",
+    "Champagne eller Asti til midnat",
+    "Kransekage",
+  ],
+  bring: "Al anden drikkevare, du gerne vil have, tager du selv med.",
+  signup:
+    "Svar og betal senest tirsdag den 15. december. Du er først tilmeldt, når pengene er overført til Katrine. Flere vil gerne med, så er du ikke tilmeldt til tiden, går pladsen videre.",
+  rules: [
+    "Ingen sko indenfor",
+    "Ingen confettirør eller anden confetti i lejligheden eller opgangen",
+  ],
 };
 
 // Stemningsbilleder i toppen. De skifter langsomt og farves guld/sort automatisk.
@@ -63,6 +95,7 @@ export const menu = [
       { dish: "Petit kartofler", note: "Bagt med rasp, grana og krydderurter" },
       { dish: "Cremet broccolisalat", note: "Med rosiner, bacon og solsikkekerner" },
       { dish: "Plukket salat med blåbær", note: "Syltede tranebær, saltede peanuts og citroncreme" },
+      { dish: "Vin til maden" },
     ],
   },
   {
@@ -74,6 +107,7 @@ export const menu = [
   {
     course: "Ved midnat",
     dishes: [
+      { dish: "Champagne eller Asti" },
       { dish: "Kransekage", note: "Kl. 24.00" },
     ],
   },
