@@ -12,7 +12,7 @@ export const event = {
   // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
   start: "2026-12-31T17:00:00+01:00",
   arrival: "31. december kl. 17.00–17.30",
-  place: "Hos Pernille",
+  place: "Hos Pernille, Strandlodsvej 19G, 2300 København S",
   dresscode: "Galla",
   intro:
     "I år holder vi nytår hos Pernille. Find gallatøjet frem, lad skoene blive i entréen, og glæd dig til en aften med god mad, bobler og fest, til vi bliver trætte.",
