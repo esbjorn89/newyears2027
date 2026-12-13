@@ -102,10 +102,6 @@ export const guests = [
   { name: "Katrine", line: "[Én linje om Katrine]", text: "[To-tre sætninger: hvem er Katrine, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/katrine.webp" },
   { name: "Martin", line: "[Én linje om Martin]", text: "[To-tre sætninger: hvem er Martin, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/martin.webp" },
   { name: "Pernille", line: "[Én linje om Pernille]", text: "[To-tre sætninger: hvem er Pernille, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Maggie", line: "[Én linje om Maggie]", text: "[To-tre sætninger: hvem er Maggie, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
   { name: "Casper", line: "[Én linje om Casper]", text: "[To-tre sætninger: hvem er Casper, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/casper.webp" },
-  { name: "Stephan", line: "[Én linje om Stephan]", text: "[To-tre sætninger: hvem er Stephan, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Kayser", line: "[Én linje om Kayser]", text: "[To-tre sætninger: hvem er Kayser, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
-  { name: "Camilla", line: "[Én linje om Camilla]", text: "[To-tre sætninger: hvem er Camilla, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "" },
   { name: "Jeppe", line: "[Én linje om Jeppe]", text: "[To-tre sætninger: hvem er Jeppe, hvordan kender vi hinanden, og hvad skal man spørge om ved bordet.]", photo: "assets/img/guests/jeppe.webp" },
 ];
