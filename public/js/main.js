@@ -31,15 +31,34 @@ $("#schedule").innerHTML = schedule
       <div class="slot__body"><p class="slot__title">${esc(s.title)}</p>${s.note ? `<p class="slot__note">${esc(s.note)}</p>` : ""}</div>
     </li>`)
   .join("");
+const pay = practical.pay;
+const payUrl = pay
+  ? `mobilepay://send?phone=${encodeURIComponent(pay.phone)}&amount=${pay.amount}.00&comment=${encodeURIComponent(pay.comment)}`
+  : "";
+const prettyPhone = pay ? pay.phone.replace(/(\d{2})(?=\d)/g, "$1 ") : "";
 $("#practical").innerHTML = `
-  <p class="price"><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>
-  <h3 class="info__head script">Prisen dækker</h3>
+  <h3 class="info__head script">Det får du</h3>
   <ul class="info__list">${practical.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
   <p class="info__text">${esc(practical.bring)}</p>
+  <p class="price"><span class="price__label">I alt</span><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>
+  ${pay ? `<div class="pay">
+    <a class="btn btn--solid pay__btn" href="${esc(payUrl)}">${esc(pay.label)}</a>
+    <p class="pay__manual">Virker knappen ikke, så send ${esc(String(pay.amount))} kr. til <button type="button" class="link pay__copy" data-copy="${esc(pay.phone)}">${esc(prettyPhone)}</button> med beskeden <button type="button" class="link pay__copy" data-copy="${esc(pay.comment)}">${esc(pay.comment)}</button>. Tryk for at kopiere.</p>
+  </div>` : ""}
   <h3 class="info__head script">Tilmelding</h3>
   <p class="info__text">${esc(practical.signup)}</p>
   <h3 class="info__head script">Husregler</h3>
   <ul class="info__list">${practical.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+$("#practical").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    const old = b.textContent;
+    b.textContent = "Kopieret";
+    setTimeout(() => (b.textContent = old), 1500);
+  } catch {}
+});
 
 // ── Menu
 $("#menu-sub").textContent = menuInfo.title;

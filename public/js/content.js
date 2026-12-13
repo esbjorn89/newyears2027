@@ -33,6 +33,8 @@ export const schedule = [
 export const practical = {
   price: "500 kr.",
   priceUnit: "pr. person",
+  // Betal-knappen åbner MobilePay med nummer, beløb og besked udfyldt.
+  pay: { phone: "25468664", amount: 500, comment: "Nytår 26/27", label: "Betal med MobilePay" },
   includes: [
     "Velkomstdrink",
     "Buffet med forret, hovedret og dessert",

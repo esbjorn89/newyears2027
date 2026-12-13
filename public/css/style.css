@@ -193,11 +193,18 @@ a { color: inherit; }
   padding: clamp(2rem, 4vw, 2.75rem) clamp(1.5rem, 3.5vw, 2.5rem);
   background: var(--graphite);
 }
-.price { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.price {
+  display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+  margin: 1.5rem 0 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(200,164,90,.55);
+}
+.price__label { font: 400 1.7rem/1 var(--script); color: var(--gold); margin-right: .25rem; }
+.pay { display: grid; gap: .75rem; justify-items: start; margin-bottom: .5rem; }
+.pay__btn { text-decoration: none; padding: .95rem 1.6rem; font-size: 1rem; }
+.pay__manual { font-size: .88rem; color: var(--smoke); }
 .price__num { font: 700 clamp(2.75rem, 5vw, 3.5rem)/1 var(--serif); color: var(--gold-pale); }
 .price__unit { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--gold); }
 .info__head { margin: 1.4rem 0 .35rem; font: 400 1.7rem/1.1 var(--script); color: var(--gold); }
-.price + .info__head { margin-top: 0; }
+.info > .info__head:first-child { margin-top: 0; }
 .info__list { display: grid; gap: .25rem; }
 .info__list li { padding-left: 1.1rem; position: relative; }
 .info__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; transform: rotate(45deg); background: var(--gold); }
