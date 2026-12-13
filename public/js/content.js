@@ -146,5 +146,5 @@ export const questions = [
   { key: "best_nye", label: "Dit bedste eller værste nytår nogensinde, på én linje", short: "Bedste/værste nytår", max: 160 },
   { key: "ask_me", label: "Det skal man spørge dig om ved bordet", short: "Spørg mig om", max: 120 },
   { key: "bedtime", label: "Hvornår går du kold nytårsnat?", short: "Går kold", options: ["Før kl. 1", "Kl. 1–3", "Efter kl. 3", "Jeg slukker lyset"] },
-  { key: "brings", label: "Hvad bringer du til festen?", short: "Bringer", options: ["Dansemoves", "Dårlige jokes", "Gode samtaler", "Stemningen", "Bobler"] },
+  { key: "brings", label: "Hvad bringer du til festen?", short: "Bringer", multi: true, options: ["Dansemoves", "Dårlige jokes", "Gode samtaler", "Stemningen", "Bobler"] },
 ];

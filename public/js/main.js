@@ -168,7 +168,7 @@ $("#upload").addEventListener("change", async (e) => {
 // ── Gæster
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
 const photoOf = (g) => g.avatar || guestPhotos[g.id] || "";
-const cardFacts = questions.filter((q) => q.key !== "line" && q.key !== "nickname");
+const cardFacts = questions.filter((q) => q.key !== "line");
 
 function renderGuests(list) {
   $("#people").innerHTML = list
@@ -182,7 +182,6 @@ function renderGuests(list) {
         ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
       </div>
       <h3 class="person__name">${esc(g.name)}</h3>
-      ${g.answers?.nickname ? `<p class="person__nick">kaldet ${esc(g.answers.nickname)}</p>` : ""}
       ${g.answers
         ? `<p class="person__line">${esc(a.line || "")}</p>
            <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>`
@@ -281,8 +280,9 @@ function showForm(me, { editing = false } = {}) {
   const field = (q) => {
     const id = `q-${q.key}`;
     if (q.options) {
-      return `<fieldset class="field field--choice"><legend>${esc(q.label)}</legend><div class="chips">${q.options
-        .map((o) => `<label class="chip"><input type="radio" name="${q.key}" value="${esc(o)}"${a[q.key] === o ? " checked" : ""}><span>${esc(o)}</span></label>`)
+      const chosen = String(a[q.key] || "").split(", ");
+      return `<fieldset class="field field--choice"><legend>${esc(q.label)}${q.multi ? ' <span class="opt">vælg gerne flere</span>' : ""}</legend><div class="chips">${q.options
+        .map((o) => `<label class="chip"><input type="${q.multi ? "checkbox" : "radio"}" name="${q.key}" value="${esc(o)}"${chosen.includes(o) ? " checked" : ""}><span>${esc(o)}</span></label>`)
         .join("")}</div></fieldset>`;
     }
     return `<div class="field"><label for="${id}">${esc(q.label)}${q.required ? "" : ' <span class="opt">valgfri</span>'}</label>
@@ -348,7 +348,11 @@ function showForm(me, { editing = false } = {}) {
     const missing = questions.find((q) => q.required && !String(form.elements[q.key].value).trim());
     if (missing) { err.textContent = `Udfyld lige: ${missing.label.toLowerCase()}.`; form.elements[missing.key].focus(); return; }
     const body = {};
-    for (const q of questions) body[q.key] = q.options ? (form.querySelector(`input[name="${q.key}"]:checked`)?.value || "") : form.elements[q.key].value;
+    for (const q of questions) {
+      body[q.key] = q.options
+        ? [...form.querySelectorAll(`input[name="${q.key}"]:checked`)].map((i) => i.value).join(", ")
+        : form.elements[q.key].value;
+    }
     body.knows = others.filter((g) => form.elements["k-" + g.id].checked).map((g) => ({ id: g.id, how: form.elements["h-" + g.id].value }));
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = "Gemmer …"; err.textContent = "";

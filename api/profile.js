@@ -14,8 +14,11 @@ export async function POST(request) {
 
   const out = {};
   for (const q of questions) {
-    const v = clean(body[q.key], q.max || 300);
-    if (q.options && v && !q.options.includes(v)) continue;
+    let v = clean(body[q.key], q.max || 300);
+    if (q.options && v) {
+      const picked = v.split(", ").filter((o) => q.options.includes(o));
+      v = q.multi ? picked.join(", ") : picked[0] || "";
+    }
     if (q.required && !v) return json({ error: `Udfyld: ${q.label}` }, 400);
     if (v) out[q.key] = v;
   }
