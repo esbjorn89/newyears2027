@@ -1,7 +1,7 @@
 import { guestFromRequest, json } from "../lib/auth.js";
 import { GUEST_IDS } from "../lib/guests.js";
 import { writeJson, stamp } from "../lib/store.js";
-import { questions } from "../js/content.js";
+import { questions } from "../public/js/content.js";
 
 const clean = (v, max = 300) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 

@@ -3,7 +3,7 @@ import { next, rewrite } from "@vercel/functions";
 import { guestFromToken, makeSession, readSession, sessionHeader } from "./lib/auth.js";
 
 export const config = {
-  matcher: ["/((?!api/|locked\\.html|favicon).*)"],
+  matcher: ["/((?!api/|locked|favicon).*)"],
 };
 
 export default async function middleware(request) {
@@ -26,5 +26,5 @@ export default async function middleware(request) {
   if (await readSession(request)) {
     return next({ headers: { "Cache-Control": "private, no-cache", "X-Robots-Tag": "noindex" } });
   }
-  return rewrite(new URL("/locked.html", request.url), { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  return rewrite(new URL("/locked", request.url), { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
