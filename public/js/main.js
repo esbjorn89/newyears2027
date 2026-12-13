@@ -168,7 +168,7 @@ $("#upload").addEventListener("change", async (e) => {
 // ── Gæster
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
 const photoOf = (g) => g.avatar || guestPhotos[g.id] || "";
-const cardFacts = questions.filter((q) => q.key !== "line");
+const cardFacts = questions.filter((q) => q.key !== "line" && q.key !== "nickname");
 
 function renderGuests(list) {
   $("#people").innerHTML = list
@@ -182,6 +182,7 @@ function renderGuests(list) {
         ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
       </div>
       <h3 class="person__name">${esc(g.name)}</h3>
+      ${g.answers?.nickname ? `<p class="person__nick">kaldet ${esc(g.answers.nickname)}</p>` : ""}
       ${g.answers
         ? `<p class="person__line">${esc(a.line || "")}</p>
            <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>`

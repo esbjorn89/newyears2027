@@ -349,6 +349,7 @@ a { color: inherit; }
 .person__text { color: var(--paper); opacity: .85; max-width: 30rem; }
 .person__name .is-placeholder, .person__line .is-placeholder, .person__text .is-placeholder { color: var(--smoke); opacity: 1; }
 
+.person__nick { font: 400 1.45rem/1.1 var(--script); color: var(--gold-pale); margin-top: .1rem; }
 .person__facts { display: grid; gap: .55rem; margin-top: .2rem; }
 .person__facts dt { font: 400 1.25rem/1.1 var(--script); color: var(--gold); }
 .person__facts dd { margin: 0; color: var(--paper); opacity: .9; }

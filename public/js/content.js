@@ -137,6 +137,7 @@ export const guestPhotos = {
 // "short" er overskriften på gæstekortet. "options" giver knapper i stedet for et tekstfelt.
 export const questions = [
   { key: "line", label: "Beskriv dig selv med tre ord", short: "Tre ord", required: true, max: 60, placeholder: "Fx: Højlydt, sulten, loyal" },
+  { key: "nickname", label: "Dit kælenavn (eller flere)", short: "Kælenavn", max: 60, placeholder: "Fx: Kaspe, Bulle, Generalen" },
   { key: "drink", label: "Din yndlingsdrink", short: "Yndlingsdrink", required: true, max: 60, placeholder: "Fx: Espresso martini" },
   { key: "song", label: "Sangen, der får dig ud på dansegulvet", short: "Dansegulvssang", max: 80 },
   { key: "talent", label: "Dit skjulte talent", short: "Skjult talent", max: 100 },
