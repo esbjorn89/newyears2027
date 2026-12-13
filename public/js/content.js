@@ -33,8 +33,10 @@ export const schedule = [
 export const practical = {
   price: "500 kr.",
   priceUnit: "pr. person",
-  // Betal-knappen åbner MobilePay med nummer, beløb og besked udfyldt.
-  pay: { phone: "25468664", amount: 500, comment: "Nytår 26/27", label: "Betal med MobilePay" },
+  // Betal-knappen. MobilePay tillader ikke forudfyldte links til private numre,
+  // så knappen kopierer nummeret og åbner appen. Sæt "link" til et MobilePay Box-betalingslink
+  // (https://qr.mobilepay.dk/box/<id>/pay-in?amount=500&message=...) for at få alt udfyldt.
+  pay: { phone: "25468664", amount: 500, comment: "Nytår 26/27", label: "Åbn MobilePay", link: "" },
   includes: [
     "Velkomstdrink",
     "Buffet med forret, hovedret og dessert",
