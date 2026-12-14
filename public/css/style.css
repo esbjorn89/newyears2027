@@ -41,10 +41,8 @@ a { color: inherit; }
 
 /* ── Hero ───────────────────────────────────────────── */
 .hero {
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 1.5rem var(--pad) 2rem;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5.5rem var(--pad) .5rem;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -212,7 +210,7 @@ html { scroll-padding-top: 4.5rem; }
 
 /* ── Intro ──────────────────────────────────────────── */
 .intro {
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(4rem, 10vw, 8rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem) var(--pad) clamp(6rem, 13vw, 11rem);
   display: grid; place-items: center;
 }
 .intro p {
