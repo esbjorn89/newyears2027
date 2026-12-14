@@ -127,6 +127,7 @@ export const guestPhotos = {
   tenna: "assets/img/guests/tenna.webp",
   ina: "assets/img/guests/ina.webp",
   christian: "assets/img/guests/christian.webp",
+  victor: "assets/img/guests/victor.webp",
 };
 
 // Formularen, gæsterne udfylder første gang de logger ind.
