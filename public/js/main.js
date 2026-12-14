@@ -469,3 +469,41 @@ setInterval(tick, 1000);
       document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
   }).observe(nav);
 })();
+
+/* Fade-in-up, efterhånden som man scroller */
+(() => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SEL = [
+    ".intro > *", ".section-title", ".section-head > :not(.section-title)",
+    ".schedule > li", ".info", ".menu__card", ".courses > li",
+    ".photos > li", ".people > li", ".web__stage", ".footer > *",
+  ].join(",");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  const scan = () => {
+    document.querySelectorAll(SEL).forEach((el) => {
+      if (el.classList.contains("rv")) return;
+      // Forskyd søskende lidt, så lister glider ind én ad gangen
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(SEL));
+      const i = Math.max(0, sibs.indexOf(el));
+      el.style.setProperty("--rv-d", `${Math.min(i, 6) * 70}ms`);
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  };
+  scan();
+  // Nederst på siden: vis det sidste, som aldrig når over kanten
+  addEventListener("scroll", () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+      document.querySelectorAll(".rv:not(.is-in)").forEach((el) => { el.classList.add("is-in"); io.unobserve(el); });
+  }, { passive: true });
+  let t;
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 50); })
+    .observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+})();

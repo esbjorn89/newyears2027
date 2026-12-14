@@ -528,3 +528,8 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
   body::after { right: 0; background-position: right 0 top 0; -webkit-mask-image: linear-gradient(270deg, #000 35%, transparent); mask-image: linear-gradient(270deg, #000 35%, transparent); }
   body.is-onboarding::before, body.is-onboarding::after, body.is-loading::before, body.is-loading::after { display: none; }
 }
+
+/* ── Fade-in-up ved scroll ───────────────────────────── */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,.61,.36,1) var(--rv-d, 0ms), transform .9s cubic-bezier(.22,.61,.36,1) var(--rv-d, 0ms); }
+.rv.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
