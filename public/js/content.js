@@ -73,13 +73,6 @@ export const heroImages = [
 // Serveres i rækkefølge. Hver ret kan have en "note".
 export const menuInfo = {
   title: "Luksus nytårsbuffet",
-  // Tre madbilleder, der ligger rundt om menukortet:
-  // 1) stor bue til venstre, 2) lille cirkel øverst til højre, 3) cirkel nederst til højre.
-  images: [
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org1280_kj-nyta-r-2026-114.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_kj-nyta-r-2026-105-kopier.jpg",
-    "https://www.kokken-jomfruen.dk/wp-content/themes/kokkenjomfruen/_imgcache/org640_brownie-nytaar-kj-mad-ud-af-huset.jpg",
-  ],
   imageAlt: "Nytårsbuffet",
 };
 

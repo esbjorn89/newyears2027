@@ -69,13 +69,6 @@ $("#practical").addEventListener("click", async (e) => {
 
 // ── Menu
 $("#menu-sub").textContent = menuInfo.title;
-// Madbilleder lagt rundt om menukortet (bue + to cirkler).
-const SHAPES = ["arch", "dot", "dot plate--low"];
-$("#menu-photo").innerHTML = (menuInfo.images || []).slice(0, 3)
-  .map((src, i) => `<button type="button" class="plate plate--${SHAPES[i]}" data-src="${esc(src)}" aria-label="Vis større billede af buffeten">
-      <img src="${esc(src)}" alt="${esc(menuInfo.imageAlt)}" loading="lazy" decoding="async">
-    </button>`)
-  .join("");
 $("#courses").innerHTML = menu
   .map(
     (c, i) => `
@@ -124,10 +117,6 @@ function openBox(src, caption = "") {
   box.showModal();
 }
 box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
-$("#menu-photo").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-src]");
-  if (btn) openBox(btn.dataset.src);
-});
 
 // ── Billeder fra aftenen
 let photoList = [];
