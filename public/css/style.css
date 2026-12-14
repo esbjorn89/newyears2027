@@ -50,9 +50,38 @@ a { color: inherit; }
   isolation: isolate;
 }
 
-.nav { font-weight: 500; display: flex; gap: clamp(1.25rem, 4vw, 2.5rem); justify-content: center; font-size: .95rem; letter-spacing: .04em; }
+.nav { font-weight: 500; display: flex; gap: clamp(1.25rem, 4vw, 2.5rem); justify-content: center; font-size: 1.1rem; letter-spacing: .04em; }
 .nav a { text-decoration: none; color: var(--paper); padding-block: .25rem; transition: color .2s; }
 .nav a:hover { color: var(--gold-pale); }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: grid; align-content: center; gap: 6px;
+    position: fixed; top: 1rem; right: 1rem; z-index: 60;
+    width: 48px; height: 48px; padding: 0 12px;
+    background: rgb(25 25 25 / .55); border: 1px solid rgb(200 164 90 / .45); border-radius: 50%;
+    cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .nav-toggle span { display: block; height: 2px; background: var(--gold-pale); transition: transform .3s, opacity .2s; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .nav {
+    position: fixed; inset: 0; z-index: 50;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+    background: rgb(17 17 17 / .96);
+    opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s;
+  }
+  .nav a { font-family: var(--serif); font-weight: 600; font-size: 2.2rem; letter-spacing: .02em; color: var(--gold-pale); }
+  .nav a:hover, .nav a:focus-visible { color: var(--gold); }
+  body.nav-open .nav { opacity: 1; visibility: visible; transition: opacity .3s; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .hero { z-index: 40; }
+  body.is-onboarding .nav-toggle { display: none; }
+}
 
 .hero__inner { align-self: center; text-align: center; }
 .hero__lead { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.6rem); color: var(--gold-pale); }
