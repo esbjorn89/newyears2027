@@ -10,7 +10,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"
 
 // ── Faste tekster
 const binds = {
-  "host-line": `Nytårsaften hos ${event.host}`,
+  "host-line": "Nytårsfesten",
   signoff: event.signoff,
   arrival: event.arrival,
   place: event.place,
