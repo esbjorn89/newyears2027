@@ -188,6 +188,7 @@ html { scroll-padding-top: 4.5rem; }
   gap: .75rem clamp(2rem, 6vw, 5rem);
   text-align: center;
   font-size: .95rem;
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
 }
 .facts dt { color: var(--gold); font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.1rem; }
 
