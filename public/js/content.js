@@ -15,7 +15,7 @@ export const event = {
   place: "Hos Pernille, Strandlodsvej 19G, 2300 København S",
   dresscode: "Galla",
   intro:
-    "I år holder vi nytår hos Pernille. Find gallatøjet frem, lad skoene blive i entréen, og glæd dig til en aften med god mad, bobler og fest, til vi bliver trætte.",
+    "I er hermed inviteret til nytårsfest ved Amager Strand. Vores veninde Pernille har åbnet huset for os alle sammen, og vi byder derfor indenfor til en aften med lækker mad, musik, fest, masser af drinks og skønne mennesker. Tag et smut ned gennem siden her, og se hvem der ellers kommer og fester med os.",
 };
 
 // Aftenens program. "note" er valgfri.
