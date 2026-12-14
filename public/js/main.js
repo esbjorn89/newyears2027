@@ -459,3 +459,13 @@ setInterval(tick, 1000);
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 })();
+
+/* Højden på den faste menubar, så sidemønstret starter under den */
+(() => {
+  const nav = document.getElementById("nav");
+  if (!nav || !("ResizeObserver" in window)) return;
+  new ResizeObserver(() => {
+    if (getComputedStyle(nav).position === "fixed" && nav.offsetHeight < innerHeight / 2)
+      document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+  }).observe(nav);
+})();

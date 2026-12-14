@@ -519,7 +519,7 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
 /* ── Art deco-mønster i siderne (kun brede skærme) ─────── */
 @media (min-width: 1100px) {
   body::before, body::after {
-    content: ""; position: fixed; top: 0; bottom: 0; z-index: 30;
+    content: ""; position: fixed; top: var(--nav-h, 4.5rem); bottom: 0; z-index: 30;
     width: clamp(0px, calc((100vw - 62rem) / 2), 26rem);
     background: url("../assets/img/deco.svg") 0 0 / 96px 96px repeat;
     opacity: .3; pointer-events: none;
