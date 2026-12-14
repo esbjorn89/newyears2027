@@ -59,7 +59,7 @@ a { color: inherit; }
 html { scroll-padding-top: 4.5rem; }
 
 @media (min-width: 720.02px) {
-  .hero { padding-top: 6.25rem; }
+  .hero { padding-top: clamp(9rem, 19vh, 12rem); padding-bottom: .5rem; }
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     padding: 1.05rem var(--pad);
@@ -212,7 +212,7 @@ html { scroll-padding-top: 4.5rem; }
 
 /* ── Intro ──────────────────────────────────────────── */
 .intro {
-  padding: clamp(4rem, 10vw, 8rem) var(--pad);
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) clamp(4rem, 10vw, 8rem);
   display: grid; place-items: center;
 }
 .intro p {
