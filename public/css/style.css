@@ -522,9 +522,9 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
     content: ""; position: fixed; top: 0; bottom: 0; z-index: 30;
     width: clamp(0px, calc((100vw - 62rem) / 2), 26rem);
     background: url("../assets/img/deco.svg") 0 0 / 96px 96px repeat;
-    opacity: .14; pointer-events: none;
+    opacity: .3; pointer-events: none;
   }
-  body::before { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 15%, transparent); mask-image: linear-gradient(90deg, #000 15%, transparent); }
-  body::after { right: 0; background-position: right 0 top 0; -webkit-mask-image: linear-gradient(270deg, #000 15%, transparent); mask-image: linear-gradient(270deg, #000 15%, transparent); }
+  body::before { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent); mask-image: linear-gradient(90deg, #000 35%, transparent); }
+  body::after { right: 0; background-position: right 0 top 0; -webkit-mask-image: linear-gradient(270deg, #000 35%, transparent); mask-image: linear-gradient(270deg, #000 35%, transparent); }
   body.is-onboarding::before, body.is-onboarding::after, body.is-loading::before, body.is-loading::after { display: none; }
 }
