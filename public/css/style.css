@@ -216,10 +216,16 @@ html { scroll-padding-top: 4.5rem; }
   display: grid; place-items: center;
 }
 .intro p {
-  max-width: var(--measure);
+  max-width: 52rem;
   font: italic 500 clamp(1.35rem, 2.6vw, 1.85rem)/1.5 var(--serif);
   text-align: center;
   text-wrap: balance;
+}
+
+.intro .intro__greeting {
+  font: 400 clamp(2.4rem, 5vw, 3.6rem)/1 var(--script);
+  color: var(--gold);
+  margin-bottom: .6rem;
 }
 
 /* ── Program og praktisk ────────────────────────────── */
