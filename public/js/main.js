@@ -239,16 +239,16 @@ function renderWeb(list) {
     svg.querySelectorAll(".web__edges path").forEach((p) => p.classList.toggle("is-on", p.dataset.a === id || p.dataset.b === id));
     if (!id) {
       info.innerHTML = all.length
-        ? `<p class="web__lead script">Alle tråde</p><ul class="web__list">${all
+        ? `<p class="web__lead script">Alle forbindelser</p><ul class="web__list">${all
             .map((e) => `<li><span class="web__who">${esc(byId[e.a].name)} og ${esc(byId[e.b].name)}</span>${e.how.size ? ` <span class="web__how">${esc([...e.how].join(" · "))}</span>` : ""}</li>`)
             .join("")}</ul>`
-        : `<p class="web__lead script">Ingen tråde endnu</p><p class="web__empty">De dukker op, efterhånden som gæsterne svarer.</p>`;
+        : `<p class="web__lead script">Ingen forbindelser endnu</p><p class="web__empty">De dukker op, efterhånden som gæsterne svarer.</p>`;
       return;
     }
     const mine = all.filter((e) => e.a === id || e.b === id);
     info.innerHTML = `<p class="web__lead script">${esc(byId[id].name)} kender</p>${
-      mine.length ? `<ul class="web__list">${mine.map((e) => line(e, id)).join("")}</ul>` : `<p class="web__empty">Ingen tråde endnu.</p>`
-    }<button type="button" class="link web__reset">Vis alle tråde</button>`;
+      mine.length ? `<ul class="web__list">${mine.map((e) => line(e, id)).join("")}</ul>` : `<p class="web__empty">Ingen forbindelser endnu.</p>`
+    }<button type="button" class="link web__reset">Vis alle forbindelser</button>`;
   }
   let current = null;
   const pick = (id) => { current = current === id ? null : id; show(current); };
@@ -296,7 +296,7 @@ function showForm(me, { editing = false } = {}) {
 
       <fieldset class="field field--knows">
         <legend>Hvem af gæsterne kender du, og hvorfra?</legend>
-        <p class="field__help">Sæt flueben ved dem, du kender, og skriv kort hvorfra. Det bliver til trådene på siden.</p>
+        <p class="field__help">Sæt flueben ved dem, du kender, og skriv kort hvorfra. Det bliver til stamtræet på siden.</p>
         <ul class="knows">${others
           .map((g) => `<li class="knows__row">
             <label class="knows__who"><input type="checkbox" name="k-${g.id}"${g.id in knows ? " checked" : ""}><span>${esc(g.name)}</span></label>
