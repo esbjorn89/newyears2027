@@ -55,6 +55,19 @@ a { color: inherit; }
 .nav a:hover { color: var(--gold-pale); }
 
 .nav-toggle { display: none; }
+.hero { z-index: 20; }
+html { scroll-padding-top: 4.5rem; }
+
+@media (min-width: 720.02px) {
+  .hero { padding-top: 6.25rem; }
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 1.05rem var(--pad);
+    background: rgb(0 0 0 / .55);
+    -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
+    border-bottom: 1px solid rgb(200 164 90 / .22);
+  }
+}
 
 @media (max-width: 720px) {
   .nav-toggle {
