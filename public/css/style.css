@@ -7,7 +7,7 @@
   --paper: #ece6da;
   --gold: #c8a45a;
   --gold-pale: #ead7a4;
-  --gold-metal: linear-gradient(172deg, #7d5f2a 0%, #c8a45a 22%, #f3e4b6 38%, #b48d45 55%, #e6cc8e 72%, #8a6a30 100%);
+  --gold-metal: linear-gradient(var(--gold), var(--gold));
 
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", serif;
   --script: "Pinyon Script", "Snell Roundhand", cursive;
