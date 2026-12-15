@@ -31,12 +31,8 @@ export const schedule = [
 
 // Praktisk info
 export const practical = {
-  price: "500 kr.",
-  priceUnit: "pr. person",
-  // Betal-knappen. MobilePay tillader ikke forudfyldte links til private numre,
-  // så knappen kopierer nummeret og åbner appen. Sæt "link" til et MobilePay Box-betalingslink
-  // (https://qr.mobilepay.dk/box/<id>/pay-in?amount=500&message=...) for at få alt udfyldt.
-  pay: { phone: "25468664", amount: 500, comment: "Nytår 26/27", label: "Åbn MobilePay", link: "" },
+  // Pris, betaling og tilmelding er fjernet, da alle har betalt. Tilføj igen med
+  // price/priceUnit, pay: { phone, amount, comment, label, link } og signup.
   includes: [
     "Velkomstdrink",
     "Buffet med forret, hovedret og dessert",
@@ -46,8 +42,6 @@ export const practical = {
     "Kransekage",
   ],
   bring: "Al anden drikkevare, du gerne vil have, tager du selv med.",
-  signup:
-    "Svar og betal senest tirsdag den 15. december. Du er først tilmeldt, når pengene er overført til Katrine på 25 46 86 64. Flere vil gerne med, så er du ikke tilmeldt til tiden, går pladsen videre.",
   rules: [
     "Ingen sko indenfor",
     "Ingen confettirør eller anden confetti i lejligheden eller opgangen",

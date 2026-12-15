@@ -40,13 +40,13 @@ $("#practical").innerHTML = `
   <h3 class="info__head script">Det får du</h3>
   <ul class="info__list">${practical.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
   <p class="info__text">${esc(practical.bring)}</p>
-  <p class="price"><span class="price__label">I alt</span><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>
+  ${practical.price ? `<p class="price"><span class="price__label">I alt</span><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>` : ""}
   ${pay ? `<div class="pay">
     <a class="btn btn--solid pay__btn" href="${esc(payUrl)}"${pay.link ? "" : ` data-open-pay="${esc(pay.phone)}"`}>${esc(pay.label)}</a>
     <p class="pay__manual">${pay.link ? "" : "Knappen kopierer Katrines nummer og åbner MobilePay. "}Send ${esc(String(pay.amount))} kr. til <button type="button" class="link pay__copy" data-copy="${esc(pay.phone)}">${esc(prettyPhone)}</button> med beskeden <button type="button" class="link pay__copy" data-copy="${esc(pay.comment)}">${esc(pay.comment)}</button>. Tryk på nummer eller besked for at kopiere.</p>
   </div>` : ""}
-  <h3 class="info__head script">Tilmelding</h3>
-  <p class="info__text">${esc(practical.signup)}</p>
+  ${practical.signup ? `<h3 class="info__head script">Tilmelding</h3>
+  <p class="info__text">${esc(practical.signup)}</p>` : ""}
   <h3 class="info__head script">Husregler</h3>
   <ul class="info__list">${practical.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 $("#practical").addEventListener("click", async (e) => {
