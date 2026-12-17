@@ -208,8 +208,8 @@ $("#people").addEventListener("click", (e) => {
         ${a.line ? `<p class="gala__line">${esc(a.line)}</p>` : ""}
         ${hero ? `<div class="gala__hero"><span class="script">${esc(hero.short)}</span><strong>${esc(a[hero.key])}</strong></div>` : ""}
         <dl class="gala__facts">${rest.map((q) => `<div><dt class="script">${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>
-        <button type="button" class="gala__dl link" data-download>Download dit gallakort</button>
       </div>
+      <button type="button" class="gala__dl" data-download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download dit gallakort</button>
     </div>`;
   guestBox.showModal();
 });
