@@ -608,12 +608,12 @@ async function downloadGala(g, btn) {
     const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
     if (hero) {
       y += 50;
-      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 1;
+      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 3;
       x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
       y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y + 58, GOLD) - 46;
       y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 62, y + 62, PAPER) - 62;
       y += 36;
-      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 1;
+      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 3;
       x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
       y -= 20;
     }
