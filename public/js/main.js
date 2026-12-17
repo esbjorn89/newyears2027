@@ -183,25 +183,38 @@ function renderGuests(list) {
     .join("");
 }
 
-// Gæstekort: svarene åbner i et kort i stedet for at stå under billedet
+// Gallakort: svarene åbner i et kort i stedet for at stå under billedet
 const guestBox = document.getElementById("guestbox");
+const HERO_FACT = "drink";
+let cardGuest = null;
 $("#people").addEventListener("click", (e) => {
   if (e.target.closest("[data-edit-me]")) { $("#edit-answers").click(); return; }
   const b = e.target.closest("[data-guest]");
   if (!b) return;
   const g = guestList[+b.dataset.guest];
   if (!g) return;
+  cardGuest = g;
   const a = g.answers || {};
   const src = photoOf(g);
-  const facts = cardFacts.filter((q) => a[q.key]);
+  const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
+  const rest = cardFacts.filter((q) => a[q.key] && q.key !== "nickname" && q !== hero);
   guestBox.querySelector(".guestbox__body").innerHTML = `
-    ${src ? `<div class="guestbox__portrait"><img src="${esc(src)}" alt=""></div>` : ""}
-    <div class="guestbox__text">
-      <h3 class="guestbox__name">${esc(g.name)}</h3>
-      ${a.line ? `<p class="guestbox__line">${esc(a.line)}</p>` : ""}
-      <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>
+    <div class="gala${src ? "" : " gala--nophoto"}">
+      ${src ? `<div class="gala__photo"><img src="${esc(src)}" alt=""></div>` : ""}
+      <div class="gala__text">
+        <p class="gala__kicker script">Gallakort</p>
+        <h3 class="gala__name">${esc(g.name)}</h3>
+        ${a.nickname ? `<p class="gala__alias"><span>også kendt som</span> ${esc(a.nickname)}</p>` : ""}
+        ${a.line ? `<p class="gala__line">${esc(a.line)}</p>` : ""}
+        ${hero ? `<div class="gala__hero"><span class="script">${esc(hero.short)}</span><strong>${esc(a[hero.key])}</strong></div>` : ""}
+        <dl class="gala__facts">${rest.map((q) => `<div><dt class="script">${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>
+        <button type="button" class="gala__dl link" data-download>Download dit gallakort</button>
+      </div>
     </div>`;
   guestBox.showModal();
+});
+guestBox.addEventListener("click", (e) => {
+  if (e.target.closest("[data-download]")) downloadGala(cardGuest, e.target.closest("[data-download]"));
 });
 guestBox.addEventListener("click", (e) => { if (e.target === guestBox) guestBox.close(); });
 
@@ -533,3 +546,99 @@ setInterval(tick, 1000);
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 50); })
     .observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 })();
+
+
+/* Gallakortet som PNG: tegnes på et canvas i samme stil som kortet */
+async function downloadGala(g, btn) {
+  if (!g) return;
+  const old = btn.textContent;
+  btn.textContent = "Laver billede …";
+  try {
+    await document.fonts.ready;
+    const W = 1600, H = 1000, S = 2;
+    const c = document.createElement("canvas");
+    c.width = W * S; c.height = H * S;
+    const x = c.getContext("2d");
+    x.scale(S, S);
+    const GOLD = "#c8a45a", PALE = "#ead7a4", PAPER = "#ece6da", BG = "#191919";
+    x.fillStyle = BG; x.fillRect(0, 0, W, H);
+    const a = g.answers || {};
+    const src = photoOf(g);
+    const PW = 640;
+    let textX = 90;
+    if (src) {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+      const r = Math.max(PW / img.width, H / img.height);
+      const w = img.width * r, h = img.height * r;
+      x.save(); x.beginPath(); x.rect(0, 0, PW, H); x.clip();
+      x.drawImage(img, (PW - w) / 2, (H - h) * 0.2, w, h);
+      x.restore();
+      const fade = x.createLinearGradient(PW * 0.4, 0, PW, 0);
+      fade.addColorStop(0, "rgba(25,25,25,0)"); fade.addColorStop(1, BG);
+      x.fillStyle = fade; x.fillRect(0, 0, PW + 1, H);
+      textX = PW + 30;
+    }
+    // Dobbelt guldramme
+    x.strokeStyle = "rgba(200,164,90,.5)"; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2);
+    x.strokeStyle = GOLD; x.lineWidth = 4; x.strokeRect(18, 18, W - 36, H - 36);
+
+    const maxW = W - textX - 90;
+    const wrap = (text, font, lh, y, color) => {
+      x.font = font; x.fillStyle = color;
+      const words = String(text).split(/\s+/); let line = "";
+      for (const wd of words) {
+        const t = line ? line + " " + wd : wd;
+        if (x.measureText(t).width > maxW && line) { x.fillText(line, textX, y); y += lh; line = wd; }
+        else line = t;
+      }
+      if (line) { x.fillText(line, textX, y); y += lh; }
+      return y;
+    };
+    let y = 130;
+    y = wrap("Gallakort", '400 44px "Pinyon Script"', 50, y, GOLD);
+    y = wrap(g.name, 'italic 700 110px "Bodoni Moda"', 110, y + 70, PALE) - 60;
+    if (a.nickname) {
+      x.font = '400 20px "Jost"'; x.fillStyle = "#8d877c"; x.fillText("også kendt som", textX, y);
+      const lw = x.measureText("også kendt som ").width;
+      x.font = 'italic 500 30px "Bodoni Moda"'; x.fillStyle = PAPER; x.fillText(a.nickname, textX + lw + 6, y);
+      y += 30;
+    }
+    if (a.line) y = wrap(a.line, 'italic 600 36px "Bodoni Moda"', 44, y + 30, GOLD);
+    const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
+    if (hero) {
+      y += 40;
+      y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y, GOLD);
+      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 60, y + 6, PAPER);
+    }
+    const rest = cardFacts.filter((q) => a[q.key] && q.key !== "nickname" && q !== hero);
+    y += 30;
+    const colW = maxW / 2 - 20;
+    let col = 0, rowY = y, rowMax = y;
+    for (const q of rest) {
+      if (rowY > H - 90) break;
+      const cx = textX + col * (colW + 40);
+      x.font = '400 27px "Pinyon Script"'; x.fillStyle = GOLD; x.fillText(q.short, cx, rowY);
+      x.font = '400 21px "Jost"'; x.fillStyle = PAPER;
+      let ly = rowY + 30, line = "";
+      for (const wd of String(a[q.key]).split(/\s+/)) {
+        const t = line ? line + " " + wd : wd;
+        if (x.measureText(t).width > colW && line) { x.fillText(line, cx, ly); ly += 27; line = wd; } else line = t;
+      }
+      if (line) { x.fillText(line, cx, ly); ly += 27; }
+      rowMax = Math.max(rowMax, ly);
+      if (col === 1) { rowY = rowMax + 16; col = 0; } else col = 1;
+    }
+    x.font = 'italic 500 22px "Bodoni Moda"'; x.fillStyle = "rgba(234,215,164,.7)";
+    x.textAlign = "right"; x.fillText("Nytårsfesten 2027", W - 70, H - 60);
+    const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = `gallakort-${g.id}.png`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    btn.textContent = old;
+  } catch {
+    btn.textContent = "Kunne ikke lave billedet";
+    setTimeout(() => (btn.textContent = old), 2500);
+  }
+}
