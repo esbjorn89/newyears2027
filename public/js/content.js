@@ -122,6 +122,8 @@ export const guestPhotos = {
   ina: "assets/img/guests/ina.webp",
   christian: "assets/img/guests/christian.webp",
   victor: "assets/img/guests/victor.webp",
+  peter: "assets/img/guests/peter.webp",
+  pernille: "assets/img/guests/pernille.webp",
 };
 
 // Formularen, gæsterne udfylder første gang de logger ind.
