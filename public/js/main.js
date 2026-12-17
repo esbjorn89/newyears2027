@@ -600,9 +600,9 @@ async function downloadGala(g, btn) {
     y = wrap(g.name, 'italic 700 110px "Bodoni Moda"', 112, y, PALE) - 112; // y = sidste navnelinjes baseline
     if (a.nickname) {
       y += 80;
-      x.font = '400 20px "Jost"'; x.fillStyle = "#8d877c"; x.fillText("også kendt som", textX, y);
+      x.font = 'italic 500 30px "Bodoni Moda"'; x.fillStyle = "#8d877c"; x.fillText("også kendt som", textX, y);
       const lw = x.measureText("også kendt som ").width;
-      x.font = 'italic 500 30px "Bodoni Moda"'; x.fillStyle = PAPER; x.fillText(a.nickname, textX + lw + 6, y);
+      x.fillStyle = PAPER; x.fillText(a.nickname, textX + lw, y);
     } else y += 40;
     if (a.line) y = wrap(a.line, 'italic 600 36px "Bodoni Moda"', 46, y + 66, GOLD) - 46;
     const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
@@ -611,11 +611,11 @@ async function downloadGala(g, btn) {
       x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 3;
       x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
       y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y + 58, GOLD) - 46;
-      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 62, y + 62, PAPER) - 62;
-      y += 36;
+      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 62, y + 50, PAPER) - 62;
+      y += 22;
       x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 3;
       x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
-      y -= 20;
+      y += 10;
     }
     const rest = cardFacts.filter((q) => a[q.key] && q.key !== "nickname" && q !== hero);
     y += 70;
