@@ -121,7 +121,7 @@ export const guestPhotos = {
   tenna: "assets/img/guests/tenna.webp",
   ina: "assets/img/guests/ina.webp",
   christian: "assets/img/guests/christian.webp",
-  victor: "assets/img/guests/victor.webp",
+  victor: "assets/img/guests/victor.webp?v=2",
   peter: "assets/img/guests/peter.webp",
   pernille: "assets/img/guests/pernille.webp",
 };
