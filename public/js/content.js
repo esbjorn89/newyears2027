@@ -12,7 +12,7 @@ export const event = {
   // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
   start: "2026-12-31T17:00:00+01:00",
   arrival: "31. december kl. 17.00–17.30",
-  place: "Hos Pernille, Strandlodsvej 19G, 2300 København S",
+  place: "Strandlodsvej 19G, 2300 København S",
   dresscode: "Galla",
   intro:
     "I er hermed inviteret til nytårsfest ved Amager Strand. Vores veninde Pernille har åbnet huset for os alle sammen, og vi byder derfor indenfor til en aften med lækker mad, musik, fest, masser af drinks og skønne mennesker. Tag et smut ned gennem siden her, og se hvem der ellers kommer og fester med os.",

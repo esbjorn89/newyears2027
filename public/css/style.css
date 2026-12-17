@@ -185,10 +185,10 @@ html { scroll-padding-top: 4.5rem; }
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: .75rem clamp(2rem, 6vw, 5rem);
   text-align: center;
-  font-size: .95rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.9rem);
   margin-top: clamp(2.5rem, 6vh, 4.5rem);
 }
-.facts dt { color: var(--gold); font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.1rem; }
+.facts dt { color: var(--gold); font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(1.4rem, 2.3vw, 2.2rem); }
 
 /* ── Sektioner, fælles ──────────────────────────────── */
 .section-title {
@@ -434,7 +434,7 @@ html { scroll-padding-top: 4.5rem; }
   background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .person__name { font: 700 1.85rem/1.15 var(--serif); font-variation-settings: "opsz" 28; }
-.person__line { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--gold); margin: .3rem 0 .8rem; }
+.person__line { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--gold); line-height: 1.25; margin: .3rem 0 .8rem; }
 .person__text { color: var(--paper); opacity: .85; max-width: 30rem; }
 .person__name .is-placeholder, .person__line .is-placeholder, .person__text .is-placeholder { color: var(--smoke); opacity: 1; }
 
