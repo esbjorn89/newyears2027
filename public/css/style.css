@@ -369,7 +369,7 @@ html { scroll-padding-top: 4.5rem; }
   color: var(--smoke); font-size: .9rem;
 }
 
-.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 70rem); max-height: 92vh; color: var(--paper); }
+.lightbox { overflow: visible; border: 0; padding: 0; background: transparent; max-width: min(92vw, 70rem); max-height: 92vh; color: var(--paper); }
 .lightbox::backdrop { background: rgba(0,0,0,.92); }
 .lightbox img { max-height: 82vh; width: auto; margin: 0 auto; }
 .lightbox__caption { text-align: center; margin-top: .75rem; font-family: var(--serif); font-style: italic; color: var(--gold-pale); }
@@ -407,7 +407,7 @@ html { scroll-padding-top: 4.5rem; }
 .person__more:hover, .person__more:focus-visible { background: var(--gold); color: var(--black); }
 .person__more:hover::before, .person__more:hover::after, .person__more:focus-visible::before, .person__more:focus-visible::after { background: var(--black); }
 
-.guestbox { border: 0; padding: 0; background: transparent; color: var(--paper); max-width: min(92vw, 52rem); width: 100%; }
+.guestbox { overflow: visible; border: 0; padding: 0; background: transparent; color: var(--paper); max-width: min(92vw, 52rem); width: 100%; }
 .guestbox::backdrop { background: rgb(0 0 0 / .85); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .guestbox[open] .guestbox__card { animation: gb-in .45s cubic-bezier(.22,.61,.36,1); }
 @keyframes gb-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -416,7 +416,9 @@ html { scroll-padding-top: 4.5rem; }
   border: 1px solid rgb(200 164 90 / .5); outline: 2px solid var(--gold); outline-offset: -10px;
   padding: clamp(2rem, 5vw, 3rem);
   max-height: 88vh; overflow: auto;
+  scrollbar-width: none;
 }
+.guestbox__card::-webkit-scrollbar { display: none; }
 .guestbox__body { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); align-items: start; }
 @media (min-width: 640px) { .guestbox__body { grid-template-columns: 15rem 1fr; } }
 .guestbox__portrait { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 2px solid var(--gold); max-width: 15rem; margin: 0 auto; width: 100%; }
