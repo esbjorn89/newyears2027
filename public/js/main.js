@@ -171,13 +171,13 @@ function renderGuests(list) {
     <li class="person${g.answers ? "" : " person--pending"}">
       <div class="person__portrait">
         ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
-        ${g.id === myId ? `<button type="button" class="person__edit" data-edit-me><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.5l2 2L6 12l-2.8.8L4 10z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Ret mine svar</button>` : ""}
         ${g.answers ? `<button type="button" class="person__more" data-guest="${i}" aria-label="Læs om ${esc(g.name)}"><span>Om ${esc(g.name)}</span></button>` : ""}
       </div>
       <h3 class="person__name">${esc(g.name)}</h3>
       ${g.answers
         ? `<p class="person__line">${esc(a.line || "")}</p>`
         : `<p class="person__line person__line--wait">Har ikke svaret endnu</p>`}
+    ${g.id === myId ? `<button type="button" class="person__edit" data-edit-me><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.5l2 2L6 12l-2.8.8L4 10z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Ret mine svar</button>` : ""}
     </li>`;
     })
     .join("");

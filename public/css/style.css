@@ -404,14 +404,14 @@ html { scroll-padding-top: 4.5rem; }
   transition: background .3s, color .3s;
 }
 .person__edit {
-  position: absolute; top: 2.4rem; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1;
-  display: inline-flex; align-items: center; gap: .4rem;
-  padding: .45rem .8rem; font: 500 .78rem/1 var(--sans); letter-spacing: .05em;
-  color: var(--black); background: var(--gold); border: 0; cursor: pointer;
-  transition: background .3s;
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin-top: .1rem; padding: .2rem 0;
+  font: 500 .85rem/1 var(--sans); letter-spacing: .05em; color: var(--gold-pale);
+  background: none; border: 0; border-bottom: 1px solid rgb(200 164 90 / .5); cursor: pointer;
+  transition: color .3s, border-color .3s;
 }
-.person__edit svg { width: 13px; height: 13px; }
-.person__edit:hover, .person__edit:focus-visible { background: var(--gold-pale); }
+.person__edit svg { width: 13px; height: 13px; color: var(--gold); }
+.person__edit:hover, .person__edit:focus-visible { color: var(--gold); border-color: var(--gold); }
 .person__more::before, .person__more::after { content: ""; display: inline-block; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); vertical-align: middle; margin: 0 .6rem 2px; }
 .person__more:hover, .person__more:focus-visible { background: var(--gold); color: var(--black); }
 .person__more:hover::before, .person__more:hover::after, .person__more:focus-visible::before, .person__more:focus-visible::after { background: var(--black); }
