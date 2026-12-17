@@ -476,6 +476,7 @@ html { scroll-padding-top: 4.5rem; }
 .gala-export .gala__name { font-size: 5rem; }
 .gala-export .gala__line { font-size: 1.45rem; }
 .gala-export .gala__hero strong { font-size: 2.3rem; }
+.gala__sign { position: absolute; top: 3.6rem; right: 3.25rem; margin: 0; font: italic 500 .9rem/1 var(--serif); color: rgb(234 215 164 / .7); }
 @media (prefers-reduced-motion: reduce) { .guestbox[open] .guestbox__card { animation: none; } }
 .person__portrait img { width: 100%; height: 100%; object-fit: cover; }
 .person__mono {

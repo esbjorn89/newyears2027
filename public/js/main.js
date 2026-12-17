@@ -585,6 +585,7 @@ async function downloadGala(g, btn) {
   card.className = "guestbox__card";
   card.appendChild(guestBox.querySelector(".gala").cloneNode(true));
   card.querySelector(".gala__dl")?.remove();
+  card.querySelector(".gala").insertAdjacentHTML("beforeend", '<p class="gala__sign">Nytårsfesten 2027</p>');
   wrap.appendChild(card);
   document.body.appendChild(wrap);
   try {
