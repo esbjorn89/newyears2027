@@ -594,28 +594,35 @@ async function downloadGala(g, btn) {
       if (line) { x.fillText(line, textX, y); y += lh; }
       return y;
     };
-    let y = 130;
-    y = wrap("Gallakort", '400 44px "Pinyon Script"', 50, y, GOLD);
-    y = wrap(g.name, 'italic 700 110px "Bodoni Moda"', 110, y + 70, PALE) - 60;
+    let y = 115;
+    wrap("Gallakort", '400 44px "Pinyon Script"', 50, y, GOLD);
+    y += 112;
+    y = wrap(g.name, 'italic 700 110px "Bodoni Moda"', 112, y, PALE) - 112; // y = sidste navnelinjes baseline
     if (a.nickname) {
+      y += 80;
       x.font = '400 20px "Jost"'; x.fillStyle = "#8d877c"; x.fillText("også kendt som", textX, y);
       const lw = x.measureText("også kendt som ").width;
       x.font = 'italic 500 30px "Bodoni Moda"'; x.fillStyle = PAPER; x.fillText(a.nickname, textX + lw + 6, y);
-      y += 30;
-    }
-    if (a.line) y = wrap(a.line, 'italic 600 36px "Bodoni Moda"', 44, y + 30, GOLD);
+    } else y += 40;
+    if (a.line) y = wrap(a.line, 'italic 600 36px "Bodoni Moda"', 46, y + 66, GOLD) - 46;
     const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
     if (hero) {
-      y += 40;
-      y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y, GOLD);
-      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 60, y + 6, PAPER);
+      y += 50;
+      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
+      y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y + 58, GOLD) - 46;
+      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 62, y + 62, PAPER) - 62;
+      y += 36;
+      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
+      y -= 20;
     }
     const rest = cardFacts.filter((q) => a[q.key] && q.key !== "nickname" && q !== hero);
-    y += 30;
+    y += 70;
     const colW = maxW / 2 - 20;
     let col = 0, rowY = y, rowMax = y;
     for (const q of rest) {
-      if (rowY > H - 90) break;
+      if (rowY > H - 80) break;
       const cx = textX + col * (colW + 40);
       x.font = '400 27px "Pinyon Script"'; x.fillStyle = GOLD; x.fillText(q.short, cx, rowY);
       x.font = '400 21px "Jost"'; x.fillStyle = PAPER;
@@ -626,10 +633,10 @@ async function downloadGala(g, btn) {
       }
       if (line) { x.fillText(line, cx, ly); ly += 27; }
       rowMax = Math.max(rowMax, ly);
-      if (col === 1) { rowY = rowMax + 16; col = 0; } else col = 1;
+      if (col === 1) { rowY = rowMax + 22; col = 0; } else col = 1;
     }
     x.font = 'italic 500 22px "Bodoni Moda"'; x.fillStyle = "rgba(234,215,164,.7)";
-    x.textAlign = "right"; x.fillText("Nytårsfesten 2027", W - 70, H - 60);
+    x.textAlign = "right"; x.fillText("Nytårsfesten 2027", W - 90, 105);
     const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
