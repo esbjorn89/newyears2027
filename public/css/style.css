@@ -465,6 +465,17 @@ html { scroll-padding-top: 4.5rem; }
 }
 .gala__dl svg { width: 15px; height: 15px; }
 .gala__dl:hover, .gala__dl:focus-visible { background: var(--gold-pale); box-shadow: 0 0 0 1px rgb(0 0 0 / .4), 0 0 0 7px rgb(200 164 90 / .3); }
+/* Gallakort-eksport: kortet i fast desktop-layout, uden for skærmen */
+.gala-export { position: fixed; left: -12000px; top: 0; width: 62rem; pointer-events: none; }
+.gala-export .guestbox__card { max-height: none; overflow: visible; color: var(--paper); }
+.gala-export .gala { grid-template-columns: 40% 1fr; min-height: 34rem; }
+.gala-export .gala--nophoto { grid-template-columns: 1fr; }
+.gala-export .gala__photo { height: auto; margin-right: -3rem; min-height: 0; }
+.gala-export .gala__photo::after { background: linear-gradient(90deg, transparent 45%, var(--graphite) 100%); }
+.gala-export .gala__text { padding: 3.5rem 3.25rem 3rem; }
+.gala-export .gala__name { font-size: 5rem; }
+.gala-export .gala__line { font-size: 1.45rem; }
+.gala-export .gala__hero strong { font-size: 2.3rem; }
 @media (prefers-reduced-motion: reduce) { .guestbox[open] .guestbox__card { animation: none; } }
 .person__portrait img { width: 100%; height: 100%; object-fit: cover; }
 .person__mono {

@@ -549,103 +549,60 @@ setInterval(tick, 1000);
 
 
 /* Gallakortet som PNG: tegnes på et canvas i samme stil som kortet */
+// Gallakort som PNG: tegner selve kortet fra siden (fast desktop-layout), så afstandene er de samme.
+let h2iLoad;
+function loadH2I() {
+  return (h2iLoad ||= new Promise((ok, no) => {
+    const sc = document.createElement("script");
+    sc.src = "js/vendor/html-to-image.js";
+    sc.onload = () => ok(window.htmlToImage);
+    sc.onerror = no;
+    document.head.appendChild(sc);
+  }));
+}
+// Skrifterne lægges ind i billedet fra egne filer (Google Fonts kan ikke læses af html-to-image).
+const EXPORT_FONTS = [
+  ["Bodoni Moda", "normal", "400 900", "bodoni"],
+  ["Bodoni Moda", "italic", "400 900", "bodoni-italic"],
+  ["Jost", "normal", "400 600", "jost"],
+  ["Pinyon Script", "normal", "400", "pinyon"],
+];
+let fontCSS;
+function exportFontCSS() {
+  return (fontCSS ||= Promise.all(EXPORT_FONTS.map(async ([fam, style, weight, file]) => {
+    const blob = await (await fetch(`assets/fonts/${file}.woff2`)).blob();
+    const url = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+    return `@font-face{font-family:'${fam}';font-style:${style};font-weight:${weight};src:url(${url}) format('woff2');}`;
+  })).then((l) => l.join("\n")));
+}
 async function downloadGala(g, btn) {
   if (!g) return;
-  const old = btn.textContent;
+  const old = btn.innerHTML;
   btn.textContent = "Laver billede …";
+  const wrap = document.createElement("div");
+  wrap.className = "gala-export";
+  const card = document.createElement("div");
+  card.className = "guestbox__card";
+  card.appendChild(guestBox.querySelector(".gala").cloneNode(true));
+  card.querySelector(".gala__dl")?.remove();
+  wrap.appendChild(card);
+  document.body.appendChild(wrap);
   try {
-    await document.fonts.ready;
-    const W = 1600, H = 1000, S = 2;
-    const c = document.createElement("canvas");
-    c.width = W * S; c.height = H * S;
-    const x = c.getContext("2d");
-    x.scale(S, S);
-    const GOLD = "#c8a45a", PALE = "#ead7a4", PAPER = "#ece6da", BG = "#191919";
-    x.fillStyle = BG; x.fillRect(0, 0, W, H);
-    const a = g.answers || {};
-    const src = photoOf(g);
-    const PW = 640;
-    let textX = 90;
-    if (src) {
-      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-      const r = Math.max(PW / img.width, H / img.height);
-      const w = img.width * r, h = img.height * r;
-      x.save(); x.beginPath(); x.rect(0, 0, PW, H); x.clip();
-      x.drawImage(img, (PW - w) / 2, (H - h) * 0.2, w, h);
-      x.restore();
-      const fade = x.createLinearGradient(PW * 0.4, 0, PW, 0);
-      fade.addColorStop(0, "rgba(25,25,25,0)"); fade.addColorStop(1, BG);
-      x.fillStyle = fade; x.fillRect(0, 0, PW + 1, H);
-      textX = PW + 30;
-    }
-    // Dobbelt guldramme
-    x.strokeStyle = "rgba(200,164,90,.5)"; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2);
-    x.strokeStyle = GOLD; x.lineWidth = 4; x.strokeRect(18, 18, W - 36, H - 36);
-
-    const maxW = W - textX - 90;
-    const wrap = (text, font, lh, y, color) => {
-      x.font = font; x.fillStyle = color;
-      const words = String(text).split(/\s+/); let line = "";
-      for (const wd of words) {
-        const t = line ? line + " " + wd : wd;
-        if (x.measureText(t).width > maxW && line) { x.fillText(line, textX, y); y += lh; line = wd; }
-        else line = t;
-      }
-      if (line) { x.fillText(line, textX, y); y += lh; }
-      return y;
-    };
-    let y = 115;
-    wrap("Gallakort", '400 44px "Pinyon Script"', 50, y, GOLD);
-    y += 112;
-    y = wrap(g.name, 'italic 700 110px "Bodoni Moda"', 112, y, PALE) - 112; // y = sidste navnelinjes baseline
-    if (a.nickname) {
-      y += 80;
-      x.font = 'italic 500 30px "Bodoni Moda"'; x.fillStyle = "#8d877c"; x.fillText("også kendt som", textX, y);
-      const lw = x.measureText("også kendt som ").width;
-      x.fillStyle = PAPER; x.fillText(a.nickname, textX + lw, y);
-    } else y += 40;
-    if (a.line) y = wrap(a.line, 'italic 600 36px "Bodoni Moda"', 46, y + 66, GOLD) - 46;
-    const hero = cardFacts.find((q) => q.key === HERO_FACT && a[q.key]);
-    if (hero) {
-      y += 50;
-      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 2;
-      x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
-      y = wrap(hero.short, '400 40px "Pinyon Script"', 46, y + 58, GOLD) - 46;
-      y = wrap(a[hero.key], 'italic 700 54px "Bodoni Moda"', 62, y + 50, PAPER) - 62;
-      y += 22;
-      x.strokeStyle = "rgba(200,164,90,.6)"; x.lineWidth = 2;
-      x.beginPath(); x.moveTo(textX, y); x.lineTo(W - 90, y); x.stroke();
-      y += 10;
-    }
-    const rest = cardFacts.filter((q) => a[q.key] && q.key !== "nickname" && q !== hero);
-    y += 70;
-    const colW = maxW / 2 - 20;
-    let col = 0, rowY = y, rowMax = y;
-    for (const q of rest) {
-      if (rowY > H - 80) break;
-      const cx = textX + col * (colW + 40);
-      x.font = '400 27px "Pinyon Script"'; x.fillStyle = GOLD; x.fillText(q.short, cx, rowY);
-      x.font = '400 21px "Jost"'; x.fillStyle = PAPER;
-      let ly = rowY + 30, line = "";
-      for (const wd of String(a[q.key]).split(/\s+/)) {
-        const t = line ? line + " " + wd : wd;
-        if (x.measureText(t).width > colW && line) { x.fillText(line, cx, ly); ly += 27; line = wd; } else line = t;
-      }
-      if (line) { x.fillText(line, cx, ly); ly += 27; }
-      rowMax = Math.max(rowMax, ly);
-      if (col === 1) { rowY = rowMax + 22; col = 0; } else col = 1;
-    }
-    x.font = 'italic 500 22px "Bodoni Moda"'; x.fillStyle = "rgba(234,215,164,.7)";
-    x.textAlign = "right"; x.fillText("Nytårsfesten 2027", W - 90, 105);
-    const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
-    const url = URL.createObjectURL(blob);
+    const [h2i, fontEmbedCSS] = await Promise.all([loadH2I(), exportFontCSS(), document.fonts.ready]);
+    const img = card.querySelector("img");
+    if (img && !img.complete) await new Promise((ok) => { img.onload = img.onerror = ok; });
+    const opts = { pixelRatio: 2, backgroundColor: "#191919", fontEmbedCSS };
+    if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Android/.test(navigator.userAgent)) await h2i.toPng(card, opts); // Safari tegner først billeder ved 2. forsøg
+    const url = await h2i.toPng(card, opts);
     const link = document.createElement("a");
     link.href = url; link.download = `gallakort-${g.id}.png`;
     document.body.appendChild(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    btn.textContent = old;
-  } catch {
+    btn.innerHTML = old;
+  } catch (err) {
+    console.error(err);
     btn.textContent = "Kunne ikke lave billedet";
-    setTimeout(() => (btn.textContent = old), 2500);
+    setTimeout(() => (btn.innerHTML = old), 2500);
+  } finally {
+    wrap.remove();
   }
 }
