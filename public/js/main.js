@@ -159,26 +159,48 @@ const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("
 const photoOf = (g) => g.avatar || guestPhotos[g.id] || "";
 const cardFacts = questions.filter((q) => q.key !== "line");
 
+let guestList = [];
 function renderGuests(list) {
+  guestList = list;
   $("#people").innerHTML = list
-    .map((g) => {
+    .map((g, i) => {
       const a = g.answers || {};
-      const facts = cardFacts.filter((q) => a[q.key]);
       const src = photoOf(g);
       return `
     <li class="person${g.answers ? "" : " person--pending"}">
       <div class="person__portrait">
         ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
+        ${g.answers ? `<button type="button" class="person__more" data-guest="${i}" aria-label="Læs om ${esc(g.name)}"><span>Om ${esc(g.name)}</span></button>` : ""}
       </div>
       <h3 class="person__name">${esc(g.name)}</h3>
       ${g.answers
-        ? `<p class="person__line">${esc(a.line || "")}</p>
-           <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>`
+        ? `<p class="person__line">${esc(a.line || "")}</p>`
         : `<p class="person__line person__line--wait">Har ikke svaret endnu</p>`}
     </li>`;
     })
     .join("");
 }
+
+// Gæstekort: svarene åbner i et kort i stedet for at stå under billedet
+const guestBox = document.getElementById("guestbox");
+$("#people").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-guest]");
+  if (!b) return;
+  const g = guestList[+b.dataset.guest];
+  if (!g) return;
+  const a = g.answers || {};
+  const src = photoOf(g);
+  const facts = cardFacts.filter((q) => a[q.key]);
+  guestBox.querySelector(".guestbox__body").innerHTML = `
+    ${src ? `<div class="guestbox__portrait"><img src="${esc(src)}" alt=""></div>` : ""}
+    <div class="guestbox__text">
+      <h3 class="guestbox__name">${esc(g.name)}</h3>
+      ${a.line ? `<p class="guestbox__line">${esc(a.line)}</p>` : ""}
+      <dl class="person__facts">${facts.map((q) => `<div><dt>${esc(q.short)}</dt><dd>${esc(a[q.key])}</dd></div>`).join("")}</dl>
+    </div>`;
+  guestBox.showModal();
+});
+guestBox.addEventListener("click", (e) => { if (e.target === guestBox) guestBox.close(); });
 
 // ── Stamtræ: tråde mellem gæsterne
 function renderWeb(list) {
