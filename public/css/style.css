@@ -617,3 +617,64 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,.61,.36,1) var(--rv-d, 0ms), transform .9s cubic-bezier(.22,.61,.36,1) var(--rv-d, 0ms); }
 .rv.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+/* ── Hemmelig mission ──────────────────────────────── */
+.mission { padding: clamp(5rem, 12vw, 9rem) var(--pad); background: var(--black); }
+.mission[hidden] { display: none; }
+.mission__stage { display: grid; justify-items: center; }
+
+.envelope {
+  position: relative; width: min(100%, 26rem); padding: 4.5rem 2rem 2.25rem;
+  background: var(--graphite); border: 1px solid rgba(200,164,90,.55);
+  outline: 1px solid rgba(200,164,90,.25); outline-offset: -10px;
+  display: grid; justify-items: center; gap: 1rem; text-align: center;
+}
+.envelope__flap {
+  position: absolute; inset: 0 0 auto; height: 5.5rem;
+  background: linear-gradient(to bottom right, transparent 49.6%, rgba(200,164,90,.45) 50%, transparent 50.4%) left / 50% 100% no-repeat,
+              linear-gradient(to bottom left, transparent 49.6%, rgba(200,164,90,.45) 50%, transparent 50.4%) right / 50% 100% no-repeat;
+}
+.seal { position: absolute; top: 2.6rem; left: 50%; width: 4rem; height: 4rem; transform: translateX(-50%); }
+.seal circle { fill: #7a1f1f; }
+.seal .seal__ring { fill: none; stroke: rgba(234,215,164,.5); stroke-width: 1; }
+.seal .seal__diamond { fill: none; stroke: rgba(234,215,164,.6); stroke-width: 1; }
+.seal text { fill: var(--gold-pale); font: italic 600 17px var(--serif); text-anchor: middle; }
+.envelope__lead { margin-top: 2rem; font: 500 .78rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.envelope__label { font: italic 500 1.25rem/1.3 var(--serif); color: var(--paper); }
+.envelope__code {
+  width: 9rem; padding: .5rem 0; text-align: center; background: transparent; color: var(--gold-pale);
+  border: 0; border-bottom: 1.5px solid rgba(200,164,90,.6); font: 500 2rem var(--serif); letter-spacing: .4em; text-indent: .4em;
+}
+.envelope__code:focus { outline: none; border-bottom-color: var(--gold-pale); }
+.envelope__code::placeholder { color: #5d584f; }
+.envelope__error { min-height: 1.4em; color: #e3a08f; font-size: .92rem; }
+
+.dossier {
+  position: relative; width: min(100%, 34rem); padding: clamp(2.25rem, 6vw, 3.5rem);
+  background: var(--paper); color: #1d1a15; text-align: center;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 0 8px var(--paper), 0 0 0 9px var(--gold);
+}
+.dossier.is-fresh { animation: dossier-in .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes dossier-in { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); } }
+.dossier__stamp {
+  position: absolute; top: 1.1rem; right: 1rem; transform: rotate(8deg);
+  padding: .25rem .55rem; border: 2px solid #8b2a22; color: #8b2a22;
+  font: 600 .7rem var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .8;
+}
+.dossier__kicker { font: 500 .78rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: #8a6a2c; }
+.dossier__title { font: italic 600 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--serif); margin: .4rem 0 1.25rem; }
+.dossier__text { font: 400 1.12rem/1.65 var(--serif); max-width: 28rem; margin: 0 auto; }
+.dossier__foot { margin-top: 1.75rem; font-size: .88rem; color: #6b6253; }
+.dossier__hide { margin-top: .9rem; color: #8a6a2c; font-size: .88rem; }
+
+.reveal { max-width: 80rem; margin: 0 auto; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.reveal__card {
+  padding: 1.75rem 1.5rem; background: var(--graphite); border: 1px solid rgba(200,164,90,.4);
+  animation: reveal-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 120ms);
+}
+.reveal__card.is-me { border-color: var(--gold); box-shadow: 0 0 0 4px var(--black), 0 0 0 5px rgba(200,164,90,.5); }
+@keyframes reveal-in { from { opacity: 0; transform: rotateY(80deg); } }
+.reveal__who { font: 500 .78rem var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.reveal__title { font: italic 600 1.45rem/1.2 var(--serif); color: var(--gold-pale); margin: .35rem 0 .7rem; }
+.reveal__text { color: var(--paper); opacity: .9; font-size: .98rem; }
+@media (prefers-reduced-motion: reduce) { .dossier.is-fresh, .reveal__card { animation: none; } }

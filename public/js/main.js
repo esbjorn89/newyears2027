@@ -1,3 +1,4 @@
+import { initMission } from "./mission.js";
 import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -408,6 +409,7 @@ async function boot() {
     renderGuests(list);
     renderWeb(list);
     loadPhotos();
+    initMission(me.id);
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");
       fresh.guests = list;
