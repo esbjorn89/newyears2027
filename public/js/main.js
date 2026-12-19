@@ -1,4 +1,5 @@
 import { initMission } from "./mission.js";
+import { initVote, medalSvg } from "./vote.js";
 import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -162,6 +163,7 @@ const cardFacts = questions.filter((q) => q.key !== "line");
 
 let guestList = [];
 let myId = null;
+let medals = {};
 function renderGuests(list) {
   guestList = list;
   $("#people").innerHTML = list
@@ -170,6 +172,7 @@ function renderGuests(list) {
       const src = photoOf(g);
       return `
     <li class="person${g.answers ? "" : " person--pending"}">
+      ${medals[g.id] ? `<p class="person__medal" title="${esc(medals[g.id].join(" og "))}">${medalSvg()}<span>${medals[g.id].map((t) => esc(t.replace(/^Aftenens /, ""))).join("<br>")}</span></p>` : ""}
       <div class="person__portrait">
         ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="person__mono" aria-hidden="true">${esc(initials(g.name))}</span>`}
         ${g.answers ? `<button type="button" class="person__more" data-guest="${i}" aria-label="Læs om ${esc(g.name)}"><span>Om ${esc(g.name)}</span></button>` : ""}
@@ -410,6 +413,7 @@ async function boot() {
     renderWeb(list);
     loadPhotos();
     initMission(me.id);
+    initVote(me.id, list, photoOf, (m) => { medals = m; renderGuests(guestList); });
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");
       fresh.guests = list;

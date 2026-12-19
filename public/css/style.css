@@ -679,3 +679,84 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
 .reveal__title { font: italic 600 1.45rem/1.2 var(--serif); color: var(--gold-pale); margin: .35rem 0 .7rem; }
 .reveal__text { color: var(--paper); opacity: .9; font-size: .98rem; }
 @media (prefers-reduced-motion: reduce) { .dossier.is-fresh, .reveal__card { animation: none; } }
+
+/* ── Afstemning ────────────────────────────────────── */
+.vote { padding: clamp(5rem, 12vw, 9rem) var(--pad); background: var(--graphite); }
+.vote[hidden] { display: none; }
+.vote__stage { max-width: 80rem; margin: 0 auto; }
+
+.medal { width: 2.6rem; height: auto; flex: none; overflow: visible; }
+.medal__ribbon { fill: #7a1f1f; }
+.medal__disc { fill: var(--gold); }
+.medal__ring { fill: none; stroke: var(--black); stroke-opacity: .35; stroke-width: 1.2; }
+.medal__star { fill: var(--gold-pale); stroke: #8a6a2c; stroke-width: .8; stroke-linejoin: round; }
+.medal--ghost .medal__ribbon, .medal--ghost .medal__disc { fill: none; stroke: rgba(200,164,90,.55); stroke-width: 1.2; }
+.medal--ghost .medal__star { fill: none; stroke: rgba(200,164,90,.55); }
+
+.ballot { display: grid; gap: 1.5rem; }
+.ballot--soon { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ballot--soon .ballot__cat { display: grid; justify-items: center; text-align: center; gap: .6rem; }
+.ballot__cat {
+  margin: 0; min-width: 0; padding: clamp(1.5rem, 4vw, 2.25rem); background: var(--black);
+  border: 1px solid rgba(200,164,90,.45); outline: 1px solid rgba(200,164,90,.18); outline-offset: -8px;
+}
+.ballot__cat legend { float: left; width: 100%; }
+.ballot__cat legend + .ballot__hint { clear: both; padding-top: .3rem; }
+.ballot__title { padding: 0; font: italic 600 clamp(1.45rem, 3.5vw, 1.9rem)/1.15 var(--serif); color: var(--gold-pale); }
+.ballot__hint { color: var(--smoke); margin: .3rem 0 1.25rem; }
+.ballot--soon .ballot__hint { margin: 0; }
+.ballot__picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 1rem .75rem; }
+.pick { display: grid; justify-items: center; gap: .45rem; cursor: pointer; text-align: center; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick__face {
+  width: 4.25rem; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden;
+  border: 1.5px solid rgba(200,164,90,.4); background: radial-gradient(80% 60% at 50% 35%, #303030, var(--black));
+  display: grid; place-items: center; transition: border-color .2s, box-shadow .2s, transform .2s;
+  font: 600 1.1rem var(--serif); color: var(--gold);
+}
+.pick__face img { width: 100%; height: 100%; object-fit: cover; }
+.pick__name { font-size: .9rem; color: var(--paper); opacity: .8; }
+.pick:hover .pick__face { border-color: var(--gold); }
+.pick input:focus-visible + .pick__face { outline: 1px solid var(--gold-pale); outline-offset: 3px; }
+.pick input:checked + .pick__face { border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--black), 0 0 0 4px var(--gold); transform: translateY(-3px); }
+.pick input:checked ~ .pick__name { color: var(--gold); opacity: 1; font-weight: 500; }
+.ballot__note {
+  width: 100%; margin-top: 1.25rem; padding: .7rem 0; background: transparent; color: var(--paper);
+  border: 0; border-bottom: 1px solid rgba(200,164,90,.45); font: italic 1.05rem var(--serif);
+}
+.ballot__note:focus { outline: none; border-bottom-color: var(--gold-pale); }
+.ballot__note::placeholder { color: #6d675d; }
+.ballot__foot { display: grid; justify-items: center; gap: .6rem; text-align: center; margin-top: .5rem; }
+.ballot__status { min-height: 1.4em; color: var(--gold-pale); font-size: .95rem; }
+.ballot__count { color: var(--smoke); font-size: .9rem; letter-spacing: .04em; }
+
+.podium { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.podium__cat {
+  display: grid; justify-items: center; align-content: start; gap: .75rem; text-align: center;
+  padding: 2rem 1.5rem 2.25rem; background: var(--black); border: 1px solid rgba(200,164,90,.45);
+  animation: reveal-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 220ms);
+}
+.podium__cat.is-me { border-color: var(--gold); box-shadow: 0 0 0 4px var(--graphite), 0 0 0 5px rgba(200,164,90,.5); }
+.podium__cat .medal { width: 3.4rem; }
+.podium__title { font: italic 600 1.45rem/1.2 var(--serif); color: var(--gold-pale); }
+.podium__winners { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-top: .5rem; }
+.podium__who { display: grid; justify-items: center; gap: .5rem; }
+.podium__face { width: 7rem; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 2px solid var(--gold); display: grid; place-items: center; background: #222; font: 600 1.6rem var(--serif); color: var(--gold); }
+.podium__face img { width: 100%; height: 100%; object-fit: cover; }
+.podium__name { font: 700 1.6rem/1.1 var(--serif); }
+.podium__votes { color: var(--smoke); font-size: .9rem; letter-spacing: .04em; }
+.podium__notes { display: grid; gap: .4rem; font: italic 1rem/1.45 var(--serif); color: var(--paper); opacity: .9; }
+.podium__none { color: var(--smoke); }
+@media (prefers-reduced-motion: reduce) { .podium__cat { animation: none; } }
+
+/* Guldmedalje på gæstekortet */
+.person { position: relative; }
+.person__medal {
+  position: absolute; z-index: 2; top: -.9rem; left: min(100%, 20rem); transform: translateX(-75%);
+  display: grid; justify-items: center; gap: .3rem; pointer-events: none;
+}
+.person__medal .medal { width: 3.2rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+.person__medal span {
+  padding: .2rem .5rem; background: var(--black); border: 1px solid var(--gold); color: var(--gold-pale);
+  font: 500 .66rem/1.35 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-align: center; white-space: nowrap;
+}
