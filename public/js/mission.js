@@ -69,7 +69,7 @@ export async function initMission(myId) {
         localStorage.setItem(KEY, code);
         renderMission(m, true);
       } catch (x) {
-        renderLocked(x.status === 403 ? "Forkert kode. Prøv igen, old sport." : "Noget gik galt. Prøv igen.");
+        renderLocked(x.status === 403 ? "Forkert kode. Prøv igen." : "Noget gik galt. Prøv igen.");
         $("#mission-code").focus();
       }
     });
