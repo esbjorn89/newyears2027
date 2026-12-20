@@ -433,6 +433,11 @@ html { scroll-padding-top: 4.5rem; }
 }
 .guestbox__body { max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .guestbox__body::-webkit-scrollbar { display: none; }
+/* på mobil klippes indholdet inden for den indre ramme (inset 9px + 2px streg) */
+@media (max-width: 720px) { .guestbox__body { clip-path: inset(11px); } }
+/* iOS fokuserer krydset når kortet åbner; ingen ramme om det ved tryk */
+.guestbox__close:focus { outline: none; }
+.guestbox__close:focus-visible { color: var(--gold); }
 .guestbox__card { padding: 0; }
 .guestbox__card::after { content: ""; position: absolute; inset: 9px; border: 2px solid var(--gold); pointer-events: none; z-index: 2; }
 .guestbox__close { position: absolute; top: 1.4rem; right: 1.6rem; z-index: 3; background: none; border: 0; padding: 0; color: var(--gold-pale); font: 300 2.2rem/1 var(--sans); cursor: pointer; }
