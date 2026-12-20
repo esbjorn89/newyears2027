@@ -760,3 +760,18 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
   padding: .2rem .5rem; background: var(--black); border: 1px solid var(--gold); color: var(--gold-pale);
   font: 500 .66rem/1.35 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-align: center; white-space: nowrap;
 }
+
+/* Admin-stilling (kun synlig for admin) */
+.admin { margin-top: 2.5rem; border: 1px dashed rgba(200,164,90,.5); background: rgba(0,0,0,.4); }
+.admin summary { cursor: pointer; padding: 1rem 1.25rem; color: var(--gold); font: 500 .85rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.admin summary span { color: var(--smoke); text-transform: none; letter-spacing: 0; }
+.admin__body { padding: 0 1.25rem 1.5rem; display: grid; gap: 1.25rem; }
+.admin__line { color: var(--paper); }
+.admin__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.admin__cat h4 { margin: 0 0 .6rem; font: italic 600 1.15rem var(--serif); color: var(--gold-pale); }
+.admin__cat ol { display: grid; gap: .3rem; }
+.admin__cat li { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(200,164,90,.15); padding-bottom: .25rem; }
+.admin__cat b { color: var(--gold); font-weight: 600; }
+.admin__notes { margin-top: .6rem; display: grid; gap: .3rem; font: italic .95rem/1.4 var(--serif); color: var(--paper); opacity: .85; }
+.admin__notes li { border: 0; display: block; }
+.admin__empty { color: var(--smoke); font-size: .92rem; }

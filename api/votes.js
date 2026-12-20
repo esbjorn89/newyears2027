@@ -1,6 +1,6 @@
 import { guestFromRequest, json } from "../lib/auth.js";
 import { GUESTS, GUEST_IDS } from "../lib/guests.js";
-import { CATEGORIES, OPENS_AT, CLOSES_AT } from "../lib/votes.js";
+import { CATEGORIES, OPENS_AT, CLOSES_AT, ADMINS } from "../lib/votes.js";
 import { listAll, readJson, writeJson } from "../lib/store.js";
 
 const isProd = process.env.VERCEL_ENV === "production";
@@ -28,6 +28,26 @@ async function allVotes() {
     })
   );
   return out;
+}
+
+// Fuld stilling til admin: alle med stemmer, flest først, og alle beskrivelser.
+function standings(votes) {
+  const res = {};
+  for (const c of CATEGORIES) {
+    const count = {};
+    const notes = [];
+    for (const [voter, v] of Object.entries(votes)) {
+      const pick = v?.[c.key];
+      if (!pick || pick === voter || !GUEST_IDS.has(pick)) continue;
+      count[pick] = (count[pick] || 0) + 1;
+      if (c.note && v[c.key + "Note"]) notes.push({ about: pick, text: v[c.key + "Note"] });
+    }
+    res[c.key] = {
+      ranking: Object.entries(count).sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, votes: n })),
+      notes,
+    };
+  }
+  return res;
 }
 
 function tally(votes) {
@@ -68,6 +88,9 @@ export async function GET(request) {
     voters: Object.values(votes).filter(Boolean).length,
     total: GUESTS.length,
     results: s === "closed" ? tally(votes) : null,
+    admin: ADMINS.includes(id)
+      ? { voted: GUESTS.filter((g) => votes[g.id]).map((g) => g.id), standings: standings(s === "soon" ? {} : votes) }
+      : null,
   });
 }
 

@@ -41,12 +41,45 @@ export async function initVote(myId, guests, photoOf, onMedals) {
     return `<span class="${cls}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span>${esc(initials(g.name))}</span>`}</span>`;
   };
 
+  let adminOpen = false;
   render(s);
 
   function render(s) {
-    if (s.state === "closed") return renderResults(s);
-    if (s.state === "soon") return renderSoon(s);
-    renderBallot(s);
+    if (s.state === "closed") renderResults(s);
+    else if (s.state === "soon") renderSoon(s);
+    else renderBallot(s);
+    renderAdmin(s);
+  }
+
+  // Kun for admin: live-stilling og hvem der mangler at stemme.
+  function renderAdmin(s) {
+    if (!s.admin) return;
+    const name = (id) => esc(byId[id]?.name || id);
+    const missing = guests.filter((g) => !s.admin.voted.includes(g.id));
+    stage.insertAdjacentHTML("beforeend", `
+      <details class="admin">
+        <summary>Admin: live-stilling <span>(kun du kan se dette)</span></summary>
+        <div class="admin__body">
+          <p class="admin__line"><strong>${s.admin.voted.length} af ${s.total} har stemt.</strong>
+            ${missing.length ? `Mangler: ${missing.map((g) => esc(g.name)).join(", ")}.` : "Alle har stemt."}</p>
+          <div class="admin__grid">${s.categories
+            .map((c) => {
+              const st = s.admin.standings[c.key];
+              return `<div class="admin__cat"><h4>${esc(c.title)}</h4>
+                ${st.ranking.length
+                  ? `<ol>${st.ranking.map((r) => `<li><span>${name(r.id)}</span><b>${r.votes}</b></li>`).join("")}</ol>`
+                  : `<p class="admin__empty">Ingen stemmer endnu.</p>`}
+                ${st.notes.length ? `<ul class="admin__notes">${st.notes.map((n) => `<li>${name(n.about)}: “${esc(n.text)}”</li>`).join("")}</ul>` : ""}
+              </div>`;
+            })
+            .join("")}</div>
+          <button type="button" class="link" id="admin-refresh">Opdater stillingen</button>
+        </div>
+      </details>`);
+    const det = stage.querySelector(".admin");
+    if (adminOpen) det.open = true;
+    det.addEventListener("toggle", () => (adminOpen = det.open));
+    $("#admin-refresh").onclick = async () => { try { render(await call()); } catch {} };
   }
 
   function schedule(iso) {
@@ -105,7 +138,9 @@ export async function initVote(myId, guests, photoOf, onMedals) {
       btn.disabled = true;
       try {
         await call({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-        renderBallot(await call(), "Tak! Dine stemmer er gemt.");
+        const fresh = await call();
+        renderBallot(fresh, "Tak! Dine stemmer er gemt.");
+        renderAdmin(fresh);
       } catch (x) {
         btn.disabled = false;
         $(".ballot__status", form).textContent = x.message;
