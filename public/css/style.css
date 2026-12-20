@@ -429,10 +429,10 @@ html { scroll-padding-top: 4.5rem; }
   position: relative; background: var(--graphite);
   border: 1px solid rgb(200 164 90 / .5);
   padding: clamp(2rem, 5vw, 3rem);
-  max-height: 88vh; overflow: auto;
-  scrollbar-width: none;
+  overflow: hidden; /* rammerne står stille; indholdet scroller i .guestbox__body */
 }
-.guestbox__card::-webkit-scrollbar { display: none; }
+.guestbox__body { max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.guestbox__body::-webkit-scrollbar { display: none; }
 .guestbox__card { padding: 0; }
 .guestbox__card::after { content: ""; position: absolute; inset: 9px; border: 2px solid var(--gold); pointer-events: none; z-index: 2; }
 .guestbox__close { position: absolute; top: 1.4rem; right: 1.6rem; z-index: 3; background: none; border: 0; padding: 0; color: var(--gold-pale); font: 300 2.2rem/1 var(--sans); cursor: pointer; }
