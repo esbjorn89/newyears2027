@@ -53,6 +53,9 @@ a { color: inherit; }
 .nav a:hover { color: var(--gold-pale); }
 
 .nav-toggle { display: none; }
+.brand { position: fixed; z-index: 60; display: block; line-height: 0; }
+.brand img { display: block; width: auto; height: 100%; }
+body.is-onboarding .brand { display: none; }
 .hero { z-index: 20; }
 html { scroll-padding-top: 4.5rem; }
 
@@ -64,7 +67,9 @@ html { scroll-padding-top: 4.5rem; }
     background: rgb(0 0 0 / .55);
     -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
     border-bottom: 1px solid rgb(200 164 90 / .22);
+    justify-content: flex-end;
   }
+  .brand { top: .4rem; left: var(--pad); height: 3.3rem; }
 }
 
 @media (max-width: 720px) {
@@ -75,6 +80,7 @@ html { scroll-padding-top: 4.5rem; }
     background: rgb(25 25 25 / .55); border: 1px solid rgb(200 164 90 / .45); border-radius: 50%;
     cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
+  .brand { top: 1rem; left: 1rem; height: 48px; padding: 5px 16px 6px; background: rgb(25 25 25 / .55); border: 1px solid rgb(200 164 90 / .45); border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .nav-toggle span { display: block; height: 2px; background: var(--gold-pale); transition: transform .3s, opacity .2s; }
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -597,6 +603,7 @@ body.is-onboarding > header, body.is-onboarding > main, body.is-onboarding > foo
 
 /* ── Footer ─────────────────────────────────────────── */
 .footer { padding: clamp(5rem, 12vw, 9rem) var(--pad) 3rem; text-align: center; }
+.footer__logo { display: block; width: clamp(9rem, 22vw, 13rem); height: auto; margin: 0 auto clamp(2rem, 5vw, 3rem); }
 .footer__line { font: italic 600 clamp(2rem, 5vw, 3.5rem)/1.1 var(--serif); color: var(--gold-pale); }
 .footer__sign { margin-top: 2.25rem; display: grid; gap: .1rem; justify-items: center; }
 .footer__sign .script { font: 400 clamp(1.9rem, 4vw, 2.6rem)/1.1 var(--script); color: var(--gold); }
