@@ -53,6 +53,8 @@ a { color: inherit; }
 .nav a:hover { color: var(--gold-pale); }
 
 .nav-toggle { display: none; }
+.topfade { display: none; }
+body.is-onboarding .topfade { display: none !important; }
 .brand { position: fixed; z-index: 60; display: block; line-height: 0; }
 .brand img { display: block; width: auto; height: 100%; }
 body.is-onboarding .brand { display: none; }
@@ -76,11 +78,13 @@ html { scroll-padding-top: 4.5rem; }
   .nav-toggle {
     display: grid; align-content: center; gap: 6px;
     position: fixed; top: 1rem; right: 1rem; z-index: 60;
-    width: 48px; height: 48px; padding: 0 12px;
-    background: rgb(25 25 25 / .55); border: 0; border-radius: 50%;
-    cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    width: 48px; height: 48px; padding: 0 10px; margin-right: -10px;
+    background: none; border: 0; border-radius: 50%;
+    cursor: pointer;
   }
-  .brand { top: 1rem; left: 1rem; height: 48px; padding: 5px 16px 6px; background: rgb(25 25 25 / .55); border: 0; border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .brand { top: 1rem; left: 1rem; height: 48px; padding: 4px 0; }
+  .topfade { display: block; position: fixed; top: 0; left: 0; right: 0; height: 6.5rem; z-index: 55; pointer-events: none; background: linear-gradient(rgb(0 0 0 / .9), rgb(0 0 0 / .55) 55%, rgb(0 0 0 / 0)); }
+  body.nav-open .topfade { display: none; }
   .nav-toggle span { display: block; height: 2px; background: var(--gold-pale); transition: transform .3s, opacity .2s; }
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
