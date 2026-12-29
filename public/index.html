@@ -27,6 +27,7 @@
     <nav class="nav" id="nav" aria-label="Sektioner">
       <a href="#program">Program</a>
       <a href="#menu">Menu</a>
+      <a href="#musik">Musik</a>
       <a href="#billeder">Billeder</a>
       <a href="#gaester">Gæsterne</a>
       <a href="#forbindelser">Stamtræet</a>
@@ -78,6 +79,29 @@
         <p class="menu__sub" id="menu-sub"></p>
         <ol class="courses" id="courses"></ol>
       </div>
+      </div>
+    </section>
+
+    <section class="music" id="musik" aria-labelledby="music-title">
+      <div class="section-head">
+        <h2 id="music-title" class="section-title">Musikønsker</h2>
+        <div class="section-aside">
+          <p class="section-sub">Søg dine numre frem, og læg dem på nytårsplaylisten. Du behøver ikke have Spotify.</p>
+          <p class="section-sub" id="music-closed" hidden>Du kan ønske numre her lige om lidt.</p>
+          <div class="music__admin" id="music-admin"></div>
+        </div>
+      </div>
+      <div class="music__body">
+        <form class="music__search field" id="music-search" role="search" hidden>
+          <label for="music-q">Hvad skal vi danse til?</label>
+          <input id="music-q" type="search" maxlength="100" placeholder="Titel eller kunstner" autocomplete="off" enterkeyhint="search">
+          <p class="music__note" id="music-count"></p>
+          <div id="music-suggest"></div>
+        </form>
+        <p class="upload-status" id="music-status" role="status"></p>
+        <ul class="songs songs--results" id="music-results" aria-label="Søgeresultater"></ul>
+        <ul class="songs" id="music-list" aria-label="Numre på playlisten"></ul>
+        <button type="button" class="link music__more" id="music-more" hidden></button>
       </div>
     </section>
 

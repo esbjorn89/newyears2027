@@ -1,4 +1,5 @@
 import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
+import { initMusic } from "./music.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -408,6 +409,7 @@ async function boot() {
     renderGuests(list);
     renderWeb(list);
     loadPhotos();
+    initMusic(api, me);
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");
       fresh.guests = list;
