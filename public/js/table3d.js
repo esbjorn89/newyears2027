@@ -33,9 +33,19 @@ function decoShape(w, h, n) {
   return s;
 }
 
-function paintCard(g, W, H, text, mine) {
-  const ink = mine ? "#ead7a4" : "#17130c", gold = mine ? "#d9b872" : "#a47d33";
-  g.fillStyle = mine ? "#100e0b" : "#f6efe0";
+const nameFont = (px) => `800 ${px}px "Bodoni Moda", Didot, serif`;
+
+// Alle navne har samme størrelse: den største, hvor også det længste navn kan være der
+function commonSize(names, W, H) {
+  const g = document.createElement("canvas").getContext("2d");
+  g.font = nameFont(100);
+  const widest = Math.max(...names.map((n) => g.measureText(n).width));
+  return Math.min(H * 0.42, (100 * W * 0.86) / widest);
+}
+
+function paintCard(g, W, H, text, mine, size) {
+  const ink = "#f8f0de", gold = "#d9b468";
+  g.fillStyle = "#0b0a08";
   g.fillRect(0, 0, W, H);
   // dobbelt guldkant, der følger trinhjørnerne
   const n = W * 0.075;
@@ -47,21 +57,27 @@ function paintCard(g, W, H, text, mine) {
   }
   // vifte foroven
   g.lineWidth = 4;
-  const fx = W / 2, fy = H * 0.26;
+  const fx = W / 2, fy = H * 0.24;
   for (let k = 0; k <= 8; k++) {
     const a = Math.PI + (k / 8) * Math.PI, r = H * (k % 2 ? 0.09 : 0.125);
     g.beginPath(); g.moveTo(fx + Math.cos(a) * H * 0.035, fy + Math.sin(a) * H * 0.035);
     g.lineTo(fx + Math.cos(a) * r, fy + Math.sin(a) * r); g.stroke();
   }
   g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "alphabetic";
-  let size = H * 0.42;
-  do { g.font = `800 ${size}px "Bodoni Moda", Didot, serif`; size -= 4; } while (g.measureText(text).width > W * 0.84);
-  g.fillText(text, W / 2, H * 0.65);
-  g.strokeStyle = ink; g.lineWidth = 3; g.strokeText(text, W / 2, H * 0.65); // tynde streger skal kunne ses på afstand
+  g.font = nameFont(size);
+  g.fillText(text, W / 2, H * 0.605);
+  g.strokeStyle = ink; g.lineWidth = 3; g.strokeText(text, W / 2, H * 0.605); // tynde streger skal kunne ses på afstand
   g.fillStyle = gold;
-  g.fillRect(W * 0.36, H * 0.765, W * 0.28, 3);
+  if (mine) { // eget skilt: guldbånd med "Din plads"
+    g.fillRect(W * 0.27, H * 0.765, W * 0.46, H * 0.14);
+    g.fillStyle = "#0b0a08";
+    g.font = `600 ${H * 0.115}px Jost, sans-serif`;
+    g.fillText("Din plads", W / 2, H * 0.874);
+    return;
+  }
+  g.fillRect(W * 0.36, H * 0.775, W * 0.28, 3);
   g.font = `500 ${H * 0.095}px Jost, sans-serif`;
-  g.fillText(mine ? "Din plads" : "2027", W / 2, H * 0.875);
+  g.fillText("2027", W / 2, H * 0.875);
 }
 
 export async function createTable({ canvas, stage, seats, myId, name, onPick, onMove }) {
@@ -227,15 +243,16 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
   const footGeo = lathe([[0, 0], [0.055, 0], [0.055, 0.006], [0.012, 0.014], [0.006, 0.02], [0.006, 0.085], [0, 0.085]], 28);
   const hitGeo = new T.BoxGeometry(CARD_W * 1.1, CARD_H * 1.35, 0.1);
   const hitMat = new T.MeshBasicMaterial({ visible: false });
+  const TW = 1024, TH = Math.round((TW * CARD_H) / CARD_W), size = commonSize(seats.map(name), TW, TH);
   const cards = new Map(), hits = [];
   for (const id of seats) {
     const g = new T.Group(), swing = new T.Group();
     add(footGeo, gold, 0, 0, 0, g);
     swing.position.y = 0.08 + CARD_H / 2; g.add(swing);
     add(plate, gold, 0, 0, 0, swing);
-    const tex = canvasTex(1024, Math.round((1024 * CARD_H) / CARD_W), (c, w, h) => paintCard(c, w, h, name(id), id === myId));
+    const tex = canvasTex(TW, TH, (c, w, h) => paintCard(c, w, h, name(id), id === myId, size));
     // lyser mest af sig selv, så stearinlysene ikke brænder navnet væk
-    const mat = std({ map: tex, color: 0x4a4a4a, roughness: 0.8, envMapIntensity: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.66 });
+    const mat = std({ map: tex, color: 0x4a4a4a, roughness: 0.8, envMapIntensity: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9 });
     add(face, mat, 0, 0, 0.0076, swing).castShadow = false;
     const hit = add(hitGeo, hitMat, 0, 0, 0, swing); hit.castShadow = false; hit.userData.id = id; hits.push(hit);
     scene.add(g);
@@ -371,7 +388,7 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
       const on = chosen !== null && c.seat === chosen;
       c.lift += ((on ? 0.05 : 0) - c.lift) * k;
       c.swing.position.y = 0.08 + (CARD_H * cardScale) / 2 + c.lift;
-      c.mat.emissiveIntensity += ((chosen === null ? 0.66 : on ? 0.74 : 0.34) - c.mat.emissiveIntensity) * k;
+      c.mat.emissiveIntensity += ((chosen === null ? 0.9 : on ? 1 : 0.5) - c.mat.emissiveIntensity) * k;
     }
     if (!still) {
       for (const { f, halo, seed } of flames) {
