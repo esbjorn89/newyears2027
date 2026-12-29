@@ -241,13 +241,13 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
   { const p = face.attributes.position, uv = face.attributes.uv;
     for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / CARD_W + 0.5, p.getY(i) / CARD_H + 0.5); }
   const footGeo = lathe([[0, 0], [0.055, 0], [0.055, 0.006], [0.012, 0.014], [0.006, 0.02], [0.006, 0.085], [0, 0.085]], 28);
-  const hitGeo = new T.BoxGeometry(CARD_W * 1.1, CARD_H * 1.35, 0.1);
+  const hitGeo = new T.BoxGeometry(CARD_W * 1.25, CARD_H * 1.6, 0.1);
   const hitMat = new T.MeshBasicMaterial({ visible: false });
   const TW = 1024, TH = Math.round((TW * CARD_H) / CARD_W), size = commonSize(seats.map(name), TW, TH);
   const cards = new Map(), hits = [];
   for (const id of seats) {
     const g = new T.Group(), swing = new T.Group();
-    add(footGeo, gold, 0, 0, 0, g);
+    add(footGeo, gold, 0, 0, 0, g).scale.set(0.8, 1, 0.8);
     swing.position.y = 0.08 + CARD_H / 2; g.add(swing);
     add(plate, gold, 0, 0, 0, swing);
     const tex = canvasTex(TW, TH, (c, w, h) => paintCard(c, w, h, name(id), id === myId, size));
@@ -305,7 +305,7 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const tall = w / h < 1.05; // stående skærm: se bordet på langs
-    cardScale = tall ? 1.32 : 1;
+    cardScale = tall ? 1.02 : 0.74;
     homeView = fit(tall ? { a: Math.PI / 2 - 0.1, e: 0.92, x: 0, y: TOP, z: 0 } : { a: 0.2, e: 0.66, x: 0, y: TOP, z: 0 });
     if (chosen !== null) fly(chosen); else if (!moved) Object.assign(goal, homeView);
     place(cur);
