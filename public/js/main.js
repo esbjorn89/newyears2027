@@ -407,6 +407,7 @@ async function boot() {
     myId = me.id;
     renderGuests(list);
     renderWeb(list);
+    import("./table.js").then((m) => m.initTable({ api, myId, guests: () => guestList, photoOf })).catch(console.error);
     loadPhotos();
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");

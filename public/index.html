@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/table.css">
 </head>
 <body class="is-loading">
   <a class="skip" href="#menu">Spring til indhold</a>
@@ -26,6 +27,7 @@
     <a class="brand" href="#" aria-label="Til toppen"><img src="assets/img/logo-nye.svg" alt="NYE" width="244" height="140"></a>
     <nav class="nav" id="nav" aria-label="Sektioner">
       <a href="#program">Program</a>
+      <a href="#bordplan">Bordplan</a>
       <a href="#menu">Menu</a>
       <a href="#billeder">Billeder</a>
       <a href="#gaester">Gæsterne</a>
@@ -69,6 +71,20 @@
         <ol class="schedule" id="schedule"></ol>
       </div>
       <aside class="info" id="practical" aria-label="Godt at vide"></aside>
+    </section>
+
+    <section class="seating" id="bordplan" aria-labelledby="seating-title" hidden>
+      <div class="section-head">
+        <h2 id="seating-title" class="section-title">Bordplan</h2>
+        <p class="section-sub">Drej bordet, og tryk på et navneskilt for at se, hvem der sidder hvor.</p>
+      </div>
+      <div class="seating__stage" id="seating-stage">
+        <canvas id="seating-canvas" tabindex="0" role="img" aria-label="Bordet i 3D med et navneskilt til hver gæst. Pladserne står også i oversigten nedenfor."></canvas>
+        <button type="button" class="btn btn--small seating__home" id="seating-home" hidden>Se hele bordet</button>
+        <div class="seating__card" id="seating-card" aria-live="polite" hidden></div>
+      </div>
+      <div class="seating__admin" id="seating-admin" hidden></div>
+      <ol class="seating__plan" id="seating-plan" aria-label="Pladserne rundt om bordet"></ol>
     </section>
 
     <section class="menu" id="menu" aria-labelledby="menu-title">
