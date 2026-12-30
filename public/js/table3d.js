@@ -1,7 +1,7 @@
 // Langbordet i 3D: 5 på hver langside, 1 for hver ende. Mål i meter.
 import * as T from "./vendor/three.js";
 
-const PITCH = 0.66, LEN = 4.5, WID = 1.4, TOP = 0.75;
+const PITCH = 0.78, LEN = 4.7, WID = 1.4, TOP = 0.75;
 const GOLD = 0xc8a45a, IVORY = 0xf2ead9;
 const CARD_W = 0.42, CARD_H = 0.27;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -211,7 +211,7 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
   const flameGeo = lathe([[0, 0], [0.007, 0.008], [0.0085, 0.017], [0.005, 0.034], [0, 0.05]], 14);
   const flameMat = new T.MeshBasicMaterial({ color: 0xffdf9e, toneMapped: false });
   const flames = [];
-  for (const cx of [-0.99, 0.99])
+  for (const cx of [-1.17, 1.17])
     for (const [dx, dz, h] of [[-0.1, 0.035, 0.11], [0, -0.03, 0.18], [0.1, 0.035, 0.08]]) {
       const s = add(stick, gold, cx + dx, TOP, dz); s.scale.y = h; s.scale.x = s.scale.z = 0.9;
       const y = TOP + h * 1.03;
@@ -221,13 +221,13 @@ export async function createTable({ canvas, stage, seats, myId, name, onPick, on
       halo.scale.setScalar(0.2); halo.position.copy(f.position).y += 0.02; scene.add(halo);
       flames.push({ f, halo, seed: flames.length * 1.7 });
     }
-  const lamps = [-0.99, 0.99].map((x) => { const l = new T.PointLight(0xffb45e, 1.3, 3.2, 1.8); l.position.set(x, TOP + 0.48, 0); scene.add(l); return l; });
+  const lamps = [-1.17, 1.17].map((x) => { const l = new T.PointLight(0xffb45e, 1.3, 3.2, 1.8); l.position.set(x, TOP + 0.48, 0); scene.add(l); return l; });
   // faste "tilfældige" kugler, så bordet altid ser ens ud
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const balls = { g: [], b: [] };
-  for (const cx of [-1.6, 0, 1.6]) for (let k = 0; k < (cx ? 6 : 22); k++) {
+  for (const cx of [-1.62, 0, 1.62]) for (let k = 0; k < (cx ? 6 : 28); k++) {
     const r = 0.016 + rnd() * 0.026;
-    balls[k % 3 ? "g" : "b"].push([cx + (rnd() - 0.5) * (cx ? 0.2 : 1.1), r, (rnd() - 0.5) * 0.17]);
+    balls[k % 3 ? "g" : "b"].push([cx + (rnd() - 0.5) * (cx ? 0.2 : 1.5), r, (rnd() - 0.5) * 0.17]);
   }
   const shiny = std({ color: 0x0c0b0a, roughness: 0.12, metalness: 0.4 });
   for (const [list, mat] of [[balls.g, gold], [balls.b, shiny]])
