@@ -50,6 +50,9 @@
   .seat--0, .seat--6 { grid-column: 1 / -1; }
   .seat--7, .seat--8, .seat--9, .seat--10, .seat--11 { grid-column: 1; grid-row: calc(13 - var(--s)); }
   .seating__top { grid-area: 2 / 2 / 7 / 3; }
+  /* På mobil er 3D-bordet nok. Oversigten vises kun, hvis 3D ikke kan køre (og læses stadig op af skærmlæsere). */
+  .seating { position: relative; }
+  .seating__stage:not([hidden]) ~ .seating__plan { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) { .seating__stage canvas { transition: none; } }
 /* Brede skærme: ton ud mod sidemønstret */
