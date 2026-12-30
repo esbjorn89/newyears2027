@@ -72,6 +72,11 @@ html { scroll-padding-top: 4.5rem; }
     justify-content: flex-end;
   }
   .brand { top: .4rem; left: var(--pad); height: 3.3rem; }
+  .nav a { white-space: nowrap; }
+}
+/* Syv punkter skal stå på én linje ved siden af logoet på tablets */
+@media (min-width: 720.02px) and (max-width: 1020px) {
+  .nav { font-size: clamp(.86rem, 1.75vw, 1.1rem); gap: clamp(.8rem, 1.9vw, 1.25rem); letter-spacing: .01em; }
 }
 
 @media (max-width: 720px) {
@@ -92,11 +97,11 @@ html { scroll-padding-top: 4.5rem; }
 
   .nav {
     position: fixed; inset: 0; z-index: 50;
-    flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1.15rem;
     background: rgb(17 17 17 / .96);
     opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s;
   }
-  .nav a { font-family: var(--serif); font-weight: 600; font-size: 2.2rem; letter-spacing: .02em; color: var(--gold-pale); }
+  .nav a { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: .02em; color: var(--gold-pale); }
   .nav a:hover, .nav a:focus-visible { color: var(--gold); }
   body.nav-open .nav { opacity: 1; visibility: visible; transition: opacity .3s; }
   body.nav-open { overflow: hidden; }
