@@ -66,7 +66,7 @@ export const heroImages = [
 // Aftenens menu.
 // Serveres i rækkefølge. Hver ret kan have en "note".
 export const menuInfo = {
-  title: "Luksus nytårsbuffet",
+  title: "", // valgfri undertitel; tom = ingen linje
   imageAlt: "Nytårsbuffet",
 };
 

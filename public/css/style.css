@@ -308,6 +308,8 @@ html { scroll-padding-top: 4.5rem; }
 .menu__card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; transform: translate(12px,12px); }
 
 .menu .section-title { margin-bottom: .75rem; }
+.menu__sub:empty { display: none; }
+.menu .section-title:has(+ .menu__sub:empty) { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
 .menu__sub { font: 400 clamp(1.7rem, 3.2vw, 2.2rem)/1.2 var(--script); color: var(--gold); margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
 .menu__sub a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .menu__sub a:hover { color: var(--gold-pale); }
