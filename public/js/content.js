@@ -23,6 +23,7 @@ export const schedule = [
   { time: "17.00", title: "Ankomst og velkomstdrinks", note: "Mellem 17.00 og 17.30. Jeppe står bag baren." },
   { time: "18.00", title: "Kongens nytårstale" },
   { time: "18.30", title: "Middag" },
+  { time: "21.30", title: "Festgæster ankommer" },
   { time: "22.00", title: "Underholdning" },
   { time: "23.35", title: "90 års fødselsdagen" },
   { time: "00.00", title: "Vi skåler nytåret ind", note: "Champagne, Asti og 3 slags kransekage" },
