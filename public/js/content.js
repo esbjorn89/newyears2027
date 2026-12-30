@@ -21,12 +21,12 @@ export const event = {
 // Aftenens program. "note" er valgfri.
 export const schedule = [
   { time: "17.00", title: "Ankomst og velkomstdrinks", note: "Mellem 17.00 og 17.30. Jeppe står bag baren." },
-  { time: "18.00", title: "Nytårstale" },
-  { time: "18.30", title: "Vi spiser" },
+  { time: "18.00", title: "Kongens nytårstale" },
+  { time: "18.30", title: "Middag" },
   { time: "22.00", title: "Games og sjov" },
   { time: "23.25", title: "90 års fødselsdagen" },
-  { time: "00.00", title: "Vi skåler nytåret ind", note: "Champagne eller Asti og kransekage" },
-  { time: "Senere", title: "Vi fester og hygger, til vi bliver trætte" },
+  { time: "00.00", title: "Vi skåler nytåret ind", note: "Champagne, Asti og 3 slags kransekage" },
+  { time: "Senere", title: "Fest og farver til den lyse morgen" },
 ];
 
 // Praktisk info
