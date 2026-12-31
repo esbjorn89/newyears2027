@@ -5,7 +5,7 @@ Denne pakke er nytårssiden præcis, som den så ud den 15. december 2026. Den k
 ## Hvad du skal ændre
 
 1. **Tekster og indhold:** `public/js/content.js`
-   - `event`: titel, vært, dato og tid (`start` styrer nedtællingen), sted, påklædning, intro og underskrift.
+   - `event`: titel, vært, dato og tid, sted, påklædning, intro og underskrift.
    - `schedule`: programmet. `practical`: pris, betaling, tilmelding og husregler. `menu` og `menuInfo`: menukortet.
    - `questions`: formularens spørgsmål (felter med `options` bliver til knapper, `multi: true` gør flere valg muligt).
    - `guestPhotos`: faste portrætter pr. gæst (læg billederne i `public/assets/img/guests/`, 450 × 600 px webp).

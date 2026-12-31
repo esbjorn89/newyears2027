@@ -9,8 +9,6 @@ export const event = {
   host: "Pernille",
   // Underskrift nederst på siden
   signoff: "Casper, Mark, Ina, Pernille og Katrine",
-  // Nedtællingen tæller ned til dette tidspunkt (dansk tid)
-  start: "2026-12-31T17:00:00+01:00",
   arrival: "31. december kl. 17.00–17.30",
   place: "Strandlodsvej 19G, 2300 København S",
   dresscode: "Galla",
