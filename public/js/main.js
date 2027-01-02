@@ -1,13 +1,9 @@
-import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
+import { event, heroImages, heroVideos, questions, guestPhotos } from "./content.js";
 import { loadPhotos, initUpload } from "./gallery.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const isPlaceholder = (s = "") => /^\[.*\]$/.test(s.trim());
-const ph = (s) => (isPlaceholder(s) ? ` class="is-placeholder"` : "");
-
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
 // ── Faste tekster
 const binds = {
@@ -16,7 +12,6 @@ const binds = {
   arrival: event.arrival,
   place: event.place,
   dresscode: event.dresscode,
-  intro: event.intro,
 };
 document.querySelectorAll("[data-bind]").forEach((el) => {
   const v = binds[el.dataset.bind];
@@ -24,66 +19,6 @@ document.querySelectorAll("[data-bind]").forEach((el) => {
   el.textContent = v;
   el.classList.toggle("is-placeholder", /\[.*\]/.test(v));
 });
-
-// ── Program og praktisk
-$("#schedule").innerHTML = schedule
-  .map((s) => `<li class="slot">
-      <span class="slot__time">${esc(s.time)}</span>
-      <div class="slot__body"><p class="slot__title">${esc(s.title)}</p>${s.note ? `<p class="slot__note">${esc(s.note)}</p>` : ""}</div>
-    </li>`)
-  .join("");
-const pay = practical.pay;
-// MobilePay afviser forudfyldte links til private numre, så knappen kopierer
-// nummeret og åbner appen. Har man en MobilePay Box, kan dens betalingslink sættes i pay.link.
-const payUrl = pay ? pay.link || "mobilepay://" : "";
-const prettyPhone = pay ? pay.phone.replace(/(\d{2})(?=\d)/g, "$1 ") : "";
-$("#practical").innerHTML = `
-  <h3 class="info__head script">Det får du</h3>
-  <ul class="info__list">${practical.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-  <p class="info__text">${esc(practical.bring)}</p>
-  ${practical.price ? `<p class="price"><span class="price__label">I alt</span><span class="price__num">${esc(practical.price)}</span> <span class="price__unit">${esc(practical.priceUnit)}</span></p>` : ""}
-  ${pay ? `<div class="pay">
-    <a class="btn btn--solid pay__btn" href="${esc(payUrl)}"${pay.link ? "" : ` data-open-pay="${esc(pay.phone)}"`}>${esc(pay.label)}</a>
-    <p class="pay__manual">${pay.link ? "" : "Knappen kopierer Katrines nummer og åbner MobilePay. "}Send ${esc(String(pay.amount))} kr. til <button type="button" class="link pay__copy" data-copy="${esc(pay.phone)}">${esc(prettyPhone)}</button> med beskeden <button type="button" class="link pay__copy" data-copy="${esc(pay.comment)}">${esc(pay.comment)}</button>. Tryk på nummer eller besked for at kopiere.</p>
-  </div>` : ""}
-  ${practical.signup ? `<h3 class="info__head script">Tilmelding</h3>
-  <p class="info__text">${esc(practical.signup)}</p>` : ""}
-  <h3 class="info__head script">Husregler</h3>
-  <ul class="info__list">${practical.rules.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-$("#practical").addEventListener("click", async (e) => {
-  const open = e.target.closest("[data-open-pay]");
-  if (open) {
-    e.preventDefault();
-    try { await navigator.clipboard.writeText(open.dataset.openPay); } catch {}
-    location.href = open.getAttribute("href");
-    return;
-  }
-  const b = e.target.closest("[data-copy]");
-  if (!b) return;
-  try {
-    await navigator.clipboard.writeText(b.dataset.copy);
-    const old = b.textContent;
-    b.textContent = "Kopieret";
-    setTimeout(() => (b.textContent = old), 1500);
-  } catch {}
-});
-
-// ── Menu
-$("#menu-sub").textContent = menuInfo.title;
-$("#courses").innerHTML = menu
-  .map(
-    (c, i) => `
-    <li class="course">
-      <span class="course__num" aria-hidden="true">${ROMAN[i] ?? i + 1}</span>
-      <h3 class="course__name">${esc(c.course)}</h3>
-      <ul class="course__dishes">
-        ${c.dishes
-          .map((d) => `<li><p class="course__dish">${esc(d.dish)}</p>${d.note ? `<p class="course__note">${esc(d.note)}</p>` : ""}</li>`)
-          .join("")}
-      </ul>
-    </li>`
-  )
-  .join("");
 
 // ── API
 async function api(path, opts = {}) {
@@ -364,7 +299,6 @@ async function boot() {
     myId = me.id;
     renderGuests(list);
     renderWeb(list);
-    import("./table.js").then((m) => m.initTable({ api, myId, guests: () => guestList, photoOf })).catch(console.error);
     loadPhotos(api);
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");
@@ -435,8 +369,7 @@ if (slides.length > 1 && !still) {
 (() => {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const SEL = [
-    ".intro > *", ".section-title", ".section-head > :not(.section-title)",
-    ".schedule > li", ".info", ".menu__card", ".courses > li",
+    ".section-title", ".section-head > :not(.section-title)",
     ".photos > li", ".people > li", ".web__stage", ".footer > *",
   ].join(",");
   const io = new IntersectionObserver((entries) => {

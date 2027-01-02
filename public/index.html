@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nytår 2027</title>
-  <meta name="description" content="Nytårsaften 2026. Menu, billeder og gæster.">
+  <meta name="description" content="Nytårsaften 2026. Billeder og gæster.">
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/table.css">
 </head>
 <body class="is-loading">
-  <a class="skip" href="#menu">Spring til indhold</a>
+  <a class="skip" href="#billeder">Spring til indhold</a>
 
   <div class="onboard" id="onboard" hidden></div>
 
@@ -26,9 +25,6 @@
     <div class="topfade" aria-hidden="true"></div>
     <a class="brand" href="#" aria-label="Til toppen"><img src="assets/img/logo-nye.svg" alt="NYE" width="244" height="140"></a>
     <nav class="nav" id="nav" aria-label="Sektioner">
-      <a href="#program">Program</a>
-      <a href="#bordplan">Seating</a>
-      <a href="#menu">Menu</a>
       <a href="#billeder">Upload billeder</a>
       <a href="#photos">Galleri</a>
       <a href="#gaester">Gæsterne</a>
@@ -51,46 +47,9 @@
   </header>
 
   <main>
-    <section class="intro" aria-label="Velkommen">
-      <p class="intro__greeting">Kære venner</p>
-      <p data-bind="intro"></p>
-    </section>
-
-    <section class="program" id="program" aria-labelledby="program-title">
-      <div class="program__plan">
-        <h2 id="program-title" class="section-title">Aftenen</h2>
-        <ol class="schedule" id="schedule"></ol>
-      </div>
-      <aside class="info" id="practical" aria-label="Godt at vide"></aside>
-    </section>
-
-    <section class="seating" id="bordplan" aria-labelledby="seating-title" hidden>
-      <div class="section-head">
-        <h2 id="seating-title" class="section-title">Bordplan</h2>
-        <p class="section-sub">Drej bordet, og tryk på et navneskilt for at se, hvem der sidder hvor.</p>
-      </div>
-      <div class="seating__stage" id="seating-stage">
-        <canvas id="seating-canvas" tabindex="0" role="img" aria-label="Bordet i 3D med et navneskilt til hver gæst. Pladserne står også i oversigten nedenfor."></canvas>
-        <button type="button" class="btn btn--small seating__home" id="seating-home" hidden>Se hele bordet</button>
-        <div class="seating__card" id="seating-card" aria-live="polite" hidden></div>
-      </div>
-      <div class="seating__admin" id="seating-admin" hidden></div>
-      <ol class="seating__plan" id="seating-plan" aria-label="Pladserne rundt om bordet"></ol>
-    </section>
-
-    <section class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="menu__stage">
-      <div class="menu__card">
-        <h2 id="menu-title" class="section-title">Aftenens menu</h2>
-        <p class="menu__sub" id="menu-sub"></p>
-        <ol class="courses" id="courses"></ol>
-      </div>
-      </div>
-    </section>
-
     <section class="gallery" id="billeder" aria-labelledby="gallery-title">
       <div class="section-head">
-        <h2 id="gallery-title" class="section-title">Billeder</h2>
+        <h2 id="gallery-title" class="section-title">Sådan gik aftenen</h2>
         <div class="section-aside">
           <p class="section-sub">Læg jeres billeder fra aftenen op her. Kun gæsterne kan se dem.</p>
           <label class="btn">

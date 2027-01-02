@@ -1,11 +1,11 @@
 # Nytår 2027
 
-Privat side til nytårsaften: program, menu, billeder, gæster og tråde mellem gæsterne.
+Privat side til nytårsaften: billeder, gæster og tråde mellem gæsterne.
 
 ## Opbygning
 
 - `public/` er den statiske side (HTML, CSS, JS, billeder). Intet build-trin.
-- `public/js/content.js` har alt indhold: tekster, program, menu, formularens spørgsmål og faste profilbilleder.
+- `public/js/content.js` har alt indhold: tekster, formularens spørgsmål og faste profilbilleder.
 - `lib/guests.js` er gæstelisten (id og navn).
 - `middleware.js` låser hele siden. Uden gyldigt link eller cookie vises `public/locked.html`.
 - `api/` er serverfunktioner: `me`, `profile` (svar), `guests`, `photos` (liste og upload), `avatar`, `file` (viser private billeder).

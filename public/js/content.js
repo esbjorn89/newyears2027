@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  Alt indhold på siden bor her. Ret tekster, menu, billeder og
+//  Alt indhold på siden bor her. Ret tekster, billeder og
 //  deltagere i denne fil — HTML og CSS skal ikke røres.
 //  Tekst i [firkantede parenteser] er pladsholdere.
 // ─────────────────────────────────────────────────────────────
@@ -12,39 +12,6 @@ export const event = {
   arrival: "31. december kl. 17.00–17.30",
   place: "Strandlodsvej 19G, 2300 København S",
   dresscode: "Galla",
-  intro:
-    "I er hermed inviteret til nytårsfest ved Amager Strand. Vores veninde Pernille har åbnet huset for os alle sammen, og vi byder derfor indenfor til en aften med lækker mad, musik, fest, masser af drinks og skønne mennesker. Tag et smut ned gennem siden her, og se hvem der ellers kommer og fester med os.",
-};
-
-// Aftenens program. "note" er valgfri.
-export const schedule = [
-  { time: "17.00", title: "Ankomst og velkomstdrinks" },
-  { time: "18.00", title: "Kongens nytårstale" },
-  { time: "18.30", title: "Middag" },
-  { time: "21.30", title: "Festgæster ankommer" },
-  { time: "22.00", title: "Underholdning" },
-  { time: "23.35", title: "90 års fødselsdagen" },
-  { time: "00.00", title: "Vi skåler nytåret ind" },
-  { time: "Senere", title: "Fest og farver til den lyse morgen" },
-];
-
-// Praktisk info
-export const practical = {
-  // Pris, betaling og tilmelding er fjernet, da alle har betalt. Tilføj igen med
-  // price/priceUnit, pay: { phone, amount, comment, label, link } og signup.
-  includes: [
-    "Velkomstdrink",
-    "Buffet med forret, hovedret og dessert",
-    "Vin til maden",
-    "Snacks",
-    "Champagne eller Asti til midnat",
-    "Kransekage",
-  ],
-  bring: "Al anden drikkevare, du gerne vil have, tager du selv med.",
-  rules: [
-    "Ingen sko indenfor",
-    "Ingen confettirør eller anden confetti i lejligheden eller opgangen",
-  ],
 };
 
 // Video i toppen (fyrværkeri, gratis fra Mixkit). Afspilles uden lyd i loop.
@@ -60,54 +27,6 @@ export const heroImages = [
   "https://images.unsplash.com/photo-1608416026650-66b4e0c0c301?auto=format&fit=crop&w=2000&q=70",
   "https://images.unsplash.com/photo-1521478413868-1bbd982fa4a5?auto=format&fit=crop&w=2000&q=70",
   "https://images.unsplash.com/photo-1546271876-af6caec5fae5?auto=format&fit=crop&w=2000&q=70",
-];
-
-// Aftenens menu.
-// Serveres i rækkefølge. Hver ret kan have en "note".
-export const menuInfo = {
-  title: "", // valgfri undertitel; tom = ingen linje
-  imageAlt: "Nytårsbuffet",
-};
-
-export const menu = [
-  {
-    course: "Velkomst",
-    dishes: [
-      { dish: "Velkomstdrink à la Jeppe" },
-    ],
-  },
-  {
-    course: "Forret",
-    dishes: [
-      { dish: "Cremet tunmousse", note: "Med dildmarineret kål, kapers og syltede rødløg" },
-    ],
-  },
-  {
-    course: "Nytårsbuffet",
-    dishes: [
-      { dish: "Rosastegt kalvemørbrad med urtesalt" },
-      { dish: "Honningmarineret kyllingebryst" },
-      { dish: "Rødvinssauce" },
-      { dish: "Flødekartoffelgratin" },
-      { dish: "Petit kartofler", note: "Bagt med rasp, grana og krydderurter" },
-      { dish: "Cremet broccolisalat", note: "Med rosiner, bacon og solsikkekerner" },
-      { dish: "Plukket salat med blåbær", note: "Syltede tranebær, saltede peanuts og citroncreme" },
-      { dish: "Vin til maden" },
-    ],
-  },
-  {
-    course: "Dessert",
-    dishes: [
-      { dish: "Chokoladebrownie med valnødder", note: "Med solbær og bourbonvaniljecreme" },
-    ],
-  },
-  {
-    course: "Ved midnat",
-    dishes: [
-      { dish: "Champagne eller Asti" },
-      { dish: "Kransekage", note: "Kl. 24.00" },
-    ],
-  },
 ];
 
 // Faste profilbilleder. En gæst kan selv uploade et nyt i formularen, og så vinder det.

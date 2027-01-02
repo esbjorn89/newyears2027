@@ -6,7 +6,7 @@ Denne pakke er nytårssiden præcis, som den så ud den 15. december 2026. Den k
 
 1. **Tekster og indhold:** `public/js/content.js`
    - `event`: titel, vært, dato og tid, sted, påklædning, intro og underskrift.
-   - `schedule`: programmet. `practical`: pris, betaling, tilmelding og husregler. `menu` og `menuInfo`: menukortet.
+   - Program, praktisk info, menukort og bordplan er fjernet fra siden efter festen. De findes i commit a26d166 (og i event-skabelonen).
    - `questions`: formularens spørgsmål (felter med `options` bliver til knapper, `multi: true` gør flere valg muligt).
    - `guestPhotos`: faste portrætter pr. gæst (læg billederne i `public/assets/img/guests/`, 450 × 600 px webp).
 2. **Gæsteliste:** `lib/guests.js` (id med små bogstaver og navn).
