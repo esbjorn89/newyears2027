@@ -1,4 +1,5 @@
 import { event, menu, menuInfo, heroImages, heroVideos, schedule, practical, questions, guestPhotos } from "./content.js";
+import { loadPhotos, initUpload } from "./gallery.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s = "") =>
@@ -108,51 +109,7 @@ const upload = async (path, file) => {
   return api(path, { method: "POST", headers: { "content-type": blob.type || "image/jpeg" }, body: blob });
 };
 
-// ── Lightbox
-const box = $("#lightbox");
-function openBox(src, caption = "") {
-  $("img", box).src = src;
-  $("img", box).alt = caption;
-  $(".lightbox__caption", box).textContent = caption;
-  box.showModal();
-}
-box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
-
-// ── Billeder fra aftenen
-let photoList = [];
-export function renderPhotos(list) {
-  photoList = list;
-  $("#photos").innerHTML = list.length
-    ? list
-        .map((p, i) => `<li class="photo">
-        <button type="button" data-i="${i}" aria-label="Vis større billede fra ${esc(p.by)}">
-          <img src="${esc(p.src)}" alt="Billede fra ${esc(p.by)}" loading="lazy" decoding="async">
-        </button></li>`)
-        .join("")
-    : `<li class="photos__empty">Ingen billeder endnu. Bliv den første til at lægge et op.</li>`;
-}
-$("#photos").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-i]");
-  if (!btn) return;
-  const p = photoList[+btn.dataset.i];
-  openBox(p.src, `Lagt op af ${p.by}`);
-});
-const loadPhotos = () => api("/api/photos").then(renderPhotos).catch(() => renderPhotos([]));
-
-$("#upload").addEventListener("change", async (e) => {
-  const files = [...e.target.files];
-  const status = $("#upload-status");
-  let done = 0, failed = 0;
-  for (const f of files) {
-    status.textContent = `Lægger billede ${done + failed + 1} af ${files.length} op …`;
-    try { await upload("/api/photos", f); done++; } catch { failed++; }
-  }
-  status.textContent = failed
-    ? `${done} billede(r) lagt op. ${failed} fejlede. Prøv dem igen.`
-    : `${done === 1 ? "Billedet er" : `${done} billeder er`} lagt op.`;
-  e.target.value = "";
-  loadPhotos();
-});
+initUpload(upload);
 
 // ── Gæster
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("");
@@ -408,7 +365,7 @@ async function boot() {
     renderGuests(list);
     renderWeb(list);
     import("./table.js").then((m) => m.initTable({ api, myId, guests: () => guestList, photoOf })).catch(console.error);
-    loadPhotos();
+    loadPhotos(api);
     $("#edit-answers").onclick = async () => {
       const fresh = await api("/api/me");
       fresh.guests = list;

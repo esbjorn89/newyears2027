@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@vercel/blob": "latest",
-    "@vercel/functions": "latest"
+    "@vercel/functions": "latest",
+    "sharp": "^0.35.6"
   }
 }

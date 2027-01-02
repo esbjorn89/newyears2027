@@ -97,10 +97,12 @@
             <input type="file" id="upload" accept="image/*" multiple>
             Læg billeder op
           </label>
+          <button type="button" class="btn btn--solid" id="get-all" hidden>Hent alle billeder</button>
           <p class="upload-status" id="upload-status" role="status"></p>
         </div>
       </div>
       <ul class="photos" id="photos"></ul>
+      <p class="photos-more" id="photos-more" hidden><button type="button" class="btn"></button></p>
     </section>
 
     <section class="guests" id="gaester" aria-labelledby="guests-title">
@@ -137,10 +139,25 @@
     </div>
   </dialog>
 
-  <dialog class="lightbox" id="lightbox">
+  <dialog class="lightbox" id="lightbox" aria-label="Billede fra aftenen">
     <form method="dialog"><button class="lightbox__close" aria-label="Luk billede">Luk</button></form>
     <img alt="">
-    <p class="lightbox__caption"></p>
+    <div class="lightbox__bar">
+      <button type="button" class="lightbox__step" data-step="-1" aria-label="Forrige billede">&#8592;</button>
+      <p><span class="lightbox__caption"></span><span class="lightbox__count"></span></p>
+      <button type="button" class="lightbox__step" data-step="1" aria-label="Næste billede">&#8594;</button>
+    </div>
+  </dialog>
+
+  <dialog class="getall" id="getall" aria-labelledby="getall-title">
+    <h2 class="getall__title" id="getall-title">Hent alle billeder</h2>
+    <p class="getall__text" role="status"></p>
+    <progress></progress>
+    <div class="getall__actions">
+      <button type="button" class="btn btn--solid getall__go" hidden></button>
+      <button type="button" class="link getall__alt" hidden>Hent som ZIP-fil i stedet</button>
+      <button type="button" class="link" data-close>Luk</button>
+    </div>
   </dialog>
 
   <script type="module" src="js/main.js"></script>

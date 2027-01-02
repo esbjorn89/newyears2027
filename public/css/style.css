@@ -334,33 +334,38 @@ html { scroll-padding-top: 4.5rem; }
 
 /* ── Galleri ────────────────────────────────────────── */
 .gallery { padding: clamp(5rem, 12vw, 9rem) 0; }
-.photos { /* masonry: billeder i alle formater, også gæsteuploads */
-  columns: 3 16rem;
-  column-gap: .5rem;
-  padding-inline: var(--pad);
-  max-width: 80rem; margin: 0 auto;
+.photos { /* masonry: placeringen regnes ud i js/gallery.js */
+  position: relative; max-width: 80rem;
+  width: calc(100% - 2 * clamp(.75rem, 5vw, 4rem)); margin: 0 auto;
 }
-.photo { background: var(--slate); border: 1px solid rgba(200,164,90,.8); overflow: hidden; break-inside: avoid; margin-bottom: .5rem; }
-.photo--empty { aspect-ratio: 4 / 3; }
-.photo--empty.photo--tall { aspect-ratio: 3 / 4; }
-.photo--empty.photo--wide { aspect-ratio: 16 / 9; }
+.photo { position: absolute; background: var(--slate); border: 1px solid rgba(200,164,90,.8); overflow: hidden; }
 .photo button { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
-.photo button:focus-visible { outline: 1px solid var(--gold-pale); outline-offset: -4px; }
-.photo img { width: 100%; height: auto; transition: transform .6s ease; }
+.photo button:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: -4px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .photo button:hover img { transform: scale(1.03); }
-.photo--empty {
-  display: grid; place-items: end start; padding: 1rem;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(200,164,90,.12) 14px 15px),
-    var(--graphite);
-  color: var(--smoke); font-size: .9rem;
-}
+.photos-more { text-align: center; margin-top: 2rem; }
+.photos-more[hidden], .btn[hidden], .link[hidden] { display: none; }
 
-.lightbox { overflow: visible; border: 0; padding: 0; background: transparent; max-width: min(92vw, 70rem); max-height: 92vh; color: var(--paper); }
-.lightbox::backdrop { background: rgba(0,0,0,.92); }
-.lightbox img { max-height: 82vh; width: auto; margin: 0 auto; }
-.lightbox__caption { text-align: center; margin-top: .75rem; font-family: var(--serif); font-style: italic; color: var(--gold-pale); }
-.lightbox__close { position: fixed; top: 1rem; right: 1.25rem; background: none; border: 0; color: var(--paper); font: 400 1rem var(--sans); cursor: pointer; }
+.lightbox { overflow: visible; border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; color: var(--paper); }
+.lightbox::backdrop { background: rgba(0,0,0,.97); }
+.lightbox img { width: min(94vw, 78vh * var(--ratio, 1)); width: min(94vw, 78svh * var(--ratio, 1)); height: auto; margin: 0 auto; }
+.lightbox__bar { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: .75rem; text-align: center; }
+.lightbox__caption { display: block; font-family: var(--serif); font-style: italic; color: var(--gold-pale); }
+.lightbox__count { display: block; font-size: .85rem; color: var(--smoke); }
+.lightbox__step { width: 2.9rem; height: 2.9rem; background: none; border: 1px solid rgba(200,164,90,.6); color: var(--gold-pale); font: 400 1.2rem/1 var(--sans); cursor: pointer; }
+.lightbox__step:hover { background: var(--gold); color: var(--black); }
+.lightbox__close { position: fixed; top: .5rem; right: .75rem; padding: .6rem; background: none; border: 0; color: var(--paper); font: 400 1rem var(--sans); cursor: pointer; }
+
+.getall { width: min(92vw, 27rem); padding: 2.25rem 1.5rem 1.75rem; border: 2px solid var(--gold); background: var(--graphite); color: var(--paper); text-align: center; }
+.getall::backdrop { background: rgba(0,0,0,.85); }
+.getall__title { font: italic 500 1.9rem/1.1 var(--serif); color: var(--gold-pale); margin-bottom: 1rem; }
+.getall__text { min-height: 3.3em; }
+.getall progress { appearance: none; width: 100%; height: 4px; border: 0; margin: .75rem 0; background: var(--slate); color: var(--gold); }
+.getall progress[hidden] { display: none; }
+.getall progress::-webkit-progress-bar { background: var(--slate); }
+.getall progress::-webkit-progress-value { background: var(--gold); transition: width .2s; }
+.getall progress::-moz-progress-bar { background: var(--gold); }
+.getall__actions { display: grid; gap: 1rem; justify-items: center; margin-top: .75rem; }
 
 /* ── Gæster ─────────────────────────────────────────── */
 .guests { background: var(--graphite); padding: clamp(5rem, 12vw, 9rem) 0; }
@@ -531,7 +536,7 @@ html { scroll-padding-top: 4.5rem; }
 .link:hover { color: var(--gold-pale); }
 .section-aside { display: grid; gap: 1rem; justify-items: center; max-width: 26rem; }
 .upload-status { color: var(--gold-pale); font-size: .92rem; min-height: 1.4em; }
-.photos__empty { column-span: all; color: var(--smoke); padding: 3rem 0; text-align: center; border: 1px dashed rgba(200,164,90,.4); }
+.photos__empty { color: var(--smoke); padding: 3rem 0; text-align: center; border: 1px dashed rgba(200,164,90,.4); }
 .footer__edit { margin-top: 2rem; font-size: .92rem; }
 
 /* ── Formularen ────────────────────────────────────── */
