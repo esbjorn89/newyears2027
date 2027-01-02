@@ -97,8 +97,11 @@
             <input type="file" id="upload" accept="image/*" multiple>
             Læg billeder op
           </label>
-          <button type="button" class="btn btn--solid" id="get-all" hidden>Hent alle billeder</button>
           <p class="upload-status" id="upload-status" role="status"></p>
+          <div class="get-tools" id="get-tools" hidden>
+            <button type="button" class="btn btn--small" id="pick">Vælg billeder</button>
+            <button type="button" class="btn btn--small btn--solid" id="get-all">Hent alle billeder</button>
+          </div>
         </div>
       </div>
       <ul class="photos" id="photos"></ul>
@@ -148,6 +151,13 @@
       <button type="button" class="lightbox__step" data-step="1" aria-label="Næste billede">&#8594;</button>
     </div>
   </dialog>
+
+  <div class="pickbar" id="pickbar" role="toolbar" aria-label="Valgte billeder" hidden>
+    <button type="button" class="link" id="pick-cancel">Annuller</button>
+    <p class="pickbar__count" role="status"></p>
+    <button type="button" class="link" id="pick-all">Vælg alle</button>
+    <button type="button" class="btn btn--small btn--solid" id="pick-get">Hent</button>
+  </div>
 
   <dialog class="getall" id="getall" aria-labelledby="getall-title">
     <h2 class="getall__title" id="getall-title">Hent alle billeder</h2>

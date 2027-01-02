@@ -6,6 +6,8 @@ const plural = (n) => (n === 1 ? "1 billede" : `${n} billeder`);
 const STEP = 40; // så mange vises ad gangen, før man trykker "Vis flere"
 let photos = [];
 let shown = STEP;
+let picking = false;       // er man ved at sætte flueben?
+const picked = new Set();  // de valgte billeders src
 
 // ── Masonry: hvert billede lægges i den korteste kolonne. Målene kendes på forhånd,
 // så intet hopper, mens billederne hentes, og de nyeste står altid øverst.
@@ -32,8 +34,8 @@ new ResizeObserver(() => {
   if (wall.clientWidth !== lastWidth) { lastWidth = wall.clientWidth; layout(); }
 }).observe(wall);
 
-const tile = (p, i) => `<li class="photo" data-i="${i}">
-  <button type="button" aria-label="Vis større billede fra ${esc(p.by)}">
+const tile = (p, i) => `<li class="photo${picked.has(p.src) ? " is-picked" : ""}" data-i="${i}">
+  <button type="button" aria-label="Billede ${i + 1} fra ${esc(p.by)}"${picking ? ` aria-pressed="${picked.has(p.src)}"` : ""}>
     <img src="${esc(p.thumb)}" width="${p.w}" height="${p.h}" alt="Billede fra ${esc(p.by)}" loading="lazy" decoding="async">
   </button></li>`;
 
@@ -49,7 +51,7 @@ function update() {
   const rest = photos.length - Math.min(shown, photos.length);
   $("#photos-more").hidden = !rest;
   $("#photos-more button").textContent = `Vis flere (${rest} tilbage)`;
-  $("#get-all").hidden = !photos.length;
+  $("#get-tools").hidden = !photos.length;
 }
 $("#photos-more button").addEventListener("click", () => {
   const from = shown;
@@ -90,6 +92,11 @@ function show(i) {
 wall.addEventListener("click", (e) => {
   const li = e.target.closest(".photo");
   if (!li) return;
+  if (picking) {
+    const { src } = photos[+li.dataset.i];
+    if (!picked.delete(src)) picked.add(src);
+    return showPicked();
+  }
   box.showModal();
   show(+li.dataset.i);
 });
@@ -113,6 +120,41 @@ box.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
+// ── Vælg billeder med flueben
+const pickbar = $("#pickbar");
+function showPicked() {
+  wall.classList.toggle("is-picking", picking);
+  document.body.classList.toggle("is-picking", picking);
+  pickbar.hidden = !picking;
+  for (const li of wall.querySelectorAll(".photo")) {
+    const on = picked.has(photos[+li.dataset.i].src);
+    li.classList.toggle("is-picked", on);
+    const btn = li.firstElementChild;
+    if (picking) btn.setAttribute("aria-pressed", on); else btn.removeAttribute("aria-pressed");
+  }
+  const n = picked.size;
+  $(".pickbar__count", pickbar).textContent = n ? `${n} valgt` : "Tryk på billederne";
+  $("#pick-all").textContent = n === photos.length ? "Fravælg alle" : "Vælg alle";
+  $("#pick-get").disabled = !n;
+}
+function setPicking(on) {
+  picking = on;
+  picked.clear();
+  showPicked();
+}
+$("#pick").addEventListener("click", () => {
+  setPicking(true);
+  wall.scrollIntoView({ block: "start" });
+});
+$("#pick-cancel").addEventListener("click", () => setPicking(false));
+$("#pick-all").addEventListener("click", () => {
+  if (picked.size === photos.length) picked.clear();
+  else photos.forEach((p) => picked.add(p.src));
+  showPicked();
+});
+$("#pick-get").addEventListener("click", () => download(photos.filter((p) => picked.has(p.src))));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && picking && !dl.open) setPicking(false); });
+
 // ── Upload
 export function initUpload(upload) {
   $("#upload").addEventListener("change", async (e) => {
@@ -132,13 +174,13 @@ export function initUpload(upload) {
       ? `${plural(done)} lagt op. ${failed} fejlede. Prøv dem igen.`
       : `${done === 1 ? "Billedet er" : `${done} billeder er`} lagt op.`;
     input.value = "";
-    if (done) render();
+    if (done) { render(); if (picking) showPicked(); }
   });
 }
 
-// ── Hent alle billeder
+// ── Hent billeder (alle eller de valgte)
 // iPhone/iPad: delearket kan gemme direkte i Fotos, men kun nogle stykker ad gangen.
-// Alle andre: én ZIP-fil, der pakkes i browseren.
+// Alle andre: én ZIP-fil, der pakkes i browseren (et enkelt billede hentes som det er).
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const canShare = () => {
   try { return isIOS && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }); } catch { return false; }
@@ -199,25 +241,25 @@ async function saveZip(list, signal) {
   busy(`Henter ${plural(list.length)} …`, list.length);
   try {
     const files = await fetchMany(list, 1, signal, (n) => { bar.value = n; text.textContent = `Henter billede ${n} af ${list.length} …`; });
-    text.textContent = "Pakker billederne …";
-    const { zip } = await import("./zip.js");
-    const url = URL.createObjectURL(await zip(files));
+    const single = files.length === 1;
+    if (!single) text.textContent = "Pakker billederne …";
+    const url = URL.createObjectURL(single ? files[0] : await (await import("./zip.js")).zip(files));
     if (signal.aborted) return URL.revokeObjectURL(url);
     const save = () => {
       const a = document.createElement("a");
-      a.href = url; a.download = "nytaar-2027-billeder.zip";
+      a.href = url; a.download = single ? files[0].name : "nytaar-2027-billeder.zip";
       document.body.append(a); a.click(); a.remove();
     };
     signal.addEventListener("abort", () => setTimeout(() => URL.revokeObjectURL(url), 60000));
     save();
-    text.textContent = `${plural(list.length)} er samlet i én ZIP-fil. Du finder den i din mappe med overførsler.`;
+    text.textContent = `${single ? "Billedet er hentet." : `${plural(list.length)} er samlet i én ZIP-fil.`} Du finder den i din mappe med overførsler.`;
     ready("Gem filen igen", save);
   } catch (e) { fail(e, signal, () => saveZip(list, signal)); }
 }
 
 async function saveToPhotos(list, from, signal) {
   if (from >= list.length) {
-    text.textContent = "Det var alle billederne. God fornøjelse!";
+    text.textContent = "Så er billederne gemt. God fornøjelse!";
     alt.hidden = true;
     return ready("Færdig", () => dl.close());
   }
@@ -228,7 +270,7 @@ async function saveToPhotos(list, from, signal) {
   try {
     const files = await fetchMany(part, from + 1, signal, (n) => (bar.value = n));
     if (signal.aborted) return;
-    text.textContent = `${list.length > BATCH ? `Billede ${range}` : range} er klar. Tryk på knappen, og vælg "Gem billeder" i menuen.`;
+    text.textContent = `${list.length > BATCH ? `Billede ${range}` : range} er klar. Tryk på knappen, og vælg "Gem ${part.length === 1 ? "billede" : "billeder"}" i menuen.`;
     ready("Gem i Fotos", async () => {
       go.disabled = true;
       try {
@@ -242,16 +284,19 @@ async function saveToPhotos(list, from, signal) {
   } catch (e) { fail(e, signal, () => saveToPhotos(list, from, signal)); }
 }
 
-$("#get-all").addEventListener("click", () => {
+function download(chosen) {
   job = new AbortController();
   const { signal } = job;
-  const list = [...photos].reverse(); // ældste først, så aftenen ligger i rækkefølge
+  const list = [...chosen].reverse(); // ældste først, så aftenen ligger i rækkefølge
+  $("#getall-title").textContent = list.length === photos.length ? "Hent alle billeder" : `Hent ${plural(list.length)}`;
   dl.showModal();
   if (canShare()) {
     alt.hidden = false;
+    alt.textContent = list.length === 1 ? "Hent som fil i stedet" : "Hent som ZIP-fil i stedet";
     alt.onclick = () => { job.abort(); job = new AbortController(); saveZip(list, job.signal); };
     saveToPhotos(list, 0, signal);
   } else saveZip(list, signal);
-});
+}
+$("#get-all").addEventListener("click", () => download(photos));
 dl.addEventListener("close", () => job?.abort());
 dl.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) dl.close(); });
